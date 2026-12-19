@@ -35,8 +35,11 @@ YouTube** (atualiza o yt-dlp em `~/.local/share/maestro/vendor`).
 
 ## Marca e ícones
 
-- `tools/make-logo.py <Outfit[wght].ttf>`: gera o logotipo (M próprio + "aestro" na fonte
-  Outfit, OFL) e os ícones do app. Precisa de `fonttools` e do Inkscape.
+- `tools/make-logo.py <BigShouldersDisplay[wght].ttf>`: gera a marca (direção Cabine): o símbolo de
+  três faders que formam o M, o logotipo do app ("MAESTRO" na fonte Big Shoulders Display, OFL), os
+  ícones do app e os arquivos-mestre em `design/marca/`. Precisa de `fonttools` e do Inkscape.
+- `design/marca/manual/index.html`: manual de identidade visual (símbolo, cores, tipografia, voz e
+  aplicações).
 - `tools/make-icons.py`: gera os ícones de interface a partir de `design/icons.py`.
 
 ## Rodar do código-fonte

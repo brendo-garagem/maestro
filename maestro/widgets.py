@@ -11,20 +11,21 @@ LOGO = Path(__file__).with_name('logo.svg')
 
 CSS = """
 :root {
-  --accent-bg-color: #7C5CFF;
-  --accent-color: #B3A2FF;
-  --accent-fg-color: #FFFFFF;
-  --destructive-bg-color: #FF5E7E;
-  --window-bg-color: #0D0C14;
-  --window-fg-color: #ECEAF6;
-  --view-bg-color: #0D0C14;
-  --headerbar-bg-color: #0D0C14;
+  /* Paleta Cabine (design/marca/manual): Cabine, Painel, Trilho, Papel e um único acento, o Sinal. */
+  --accent-bg-color: #FF6A1A;
+  --accent-color: #FF6A1A;
+  --accent-fg-color: #0F0F10;
+  --destructive-bg-color: #E5484D;
+  --window-bg-color: #0F0F10;
+  --window-fg-color: #F2F0EB;
+  --view-bg-color: #0F0F10;
+  --headerbar-bg-color: #0F0F10;
   --headerbar-shade-color: transparent;
-  --card-bg-color: rgba(255, 255, 255, 0.045);
-  --popover-bg-color: #1B1828;
-  --dialog-bg-color: #171522;
-  --sidebar-bg-color: #12101C;
-  --secondary-sidebar-bg-color: #12101C;
+  --card-bg-color: #17171A;
+  --popover-bg-color: #202024;
+  --dialog-bg-color: #17171A;
+  --sidebar-bg-color: #141416;
+  --secondary-sidebar-bg-color: #141416;
 }
 
 headerbar.compact { min-height: 36px; padding: 0 4px; }
@@ -37,26 +38,27 @@ headerbar.compact button { min-height: 26px; min-width: 26px; }
 .cover.round { border-radius: 999px; }
 
 .brand-gradient, .play-main, .dj-badge {
-  background-image: linear-gradient(135deg, #7C5CFF, #FF5E7E);
-  color: #FFFFFF;
+  background: #FF6A1A;
+  color: #0F0F10;
 }
-.play-main { min-width: 50px; min-height: 50px; border-radius: 999px; padding: 0; box-shadow: 0 6px 18px rgba(124, 92, 255, 0.35); }
-.play-main:hover { filter: brightness(1.1); }
-.dj-badge { border-radius: 999px; padding: 1px 8px; font-size: 0.75em; font-weight: 800; letter-spacing: 0.08em; }
+.play-main { min-width: 48px; min-height: 48px; border-radius: 14px; padding: 0; box-shadow: none; }
+.play-main:hover { background: #FF7D36; }
+.dj-badge { border-radius: 5px; padding: 1px 7px; font-size: 0.75em; font-weight: 800; letter-spacing: 0.08em; }
 
 .hero {
-  border-radius: 26px; padding: 26px 28px;
-  background-image: linear-gradient(120deg, rgba(124, 92, 255, 0.95), rgba(255, 94, 126, 0.88));
-  color: #FFFFFF;
+  border-radius: 18px; padding: 26px 28px;
+  background: #17171A;
+  color: #F2F0EB;
 }
 .hero .hero-title { font-size: 1.9em; font-weight: 900; }
-.hero .hero-text { opacity: 0.92; }
-.hero button.hero-button { background: #FFFFFF; color: #2A1E5C; font-weight: 800; border-radius: 999px; padding: 8px 20px; }
+.hero .hero-text { color: #A3A19B; }
+.hero button.hero-button { background: #FF6A1A; color: #0F0F10; font-weight: 800; border-radius: 10px; padding: 8px 20px; }
+.hero button.hero-button:hover { background: #FF7D36; }
 
 .greeting { font-size: 2.1em; font-weight: 900; }
 .section-title { font-size: 1.35em; font-weight: 800; }
 .card-title { font-weight: 700; }
-.reason { color: #B3A2FF; font-size: 0.82em; }
+.reason { color: #FF6A1A; font-size: 0.82em; }
 
 .mix-card { border-radius: 16px; padding: 8px; }
 .mix-card:hover { background: rgba(255, 255, 255, 0.06); }
@@ -65,21 +67,22 @@ headerbar.compact button { min-height: 26px; min-width: 26px; }
 .chip:hover { background: rgba(255, 255, 255, 0.11); }
 
 .playerbar { padding: 10px 18px; }
-.playerbar-shade { background: rgba(13, 12, 20, 0.72); border-top: 1px solid rgba(255, 255, 255, 0.07); }
+.playerbar-shade { background: rgba(15, 15, 16, 0.78); border-top: 1px solid rgba(255, 255, 255, 0.07); }
 .progress trough { min-height: 4px; border-radius: 99px; background: rgba(255, 255, 255, 0.14); }
-.progress highlight { border-radius: 99px; background-image: linear-gradient(90deg, #7C5CFF, #FF5E7E); }
-.progress slider { min-width: 12px; min-height: 12px; margin: -5px; background: #FFFFFF; box-shadow: none; opacity: 0; }
+.progress highlight { border-radius: 99px; background: #FF6A1A; }
+.progress slider { min-width: 12px; min-height: 12px; margin: -5px; background: #F2F0EB; box-shadow: none; opacity: 0; }
 .progress:hover slider { opacity: 1; }
-.liked { color: #FF5E7E; }
+.liked { color: #FF6A1A; }
 
-.queue-panel { padding: 18px 14px; background: #12101C; border-left: 1px solid rgba(255, 255, 255, 0.06); }
+.queue-panel { padding: 18px 14px; background: #141416; border-left: 1px solid rgba(255, 255, 255, 0.06); }
 .queue-row { border-radius: 12px; padding: 6px; }
 .queue-row:hover { background: rgba(255, 255, 255, 0.06); }
 .now-card { border-radius: 18px; padding: 12px; background: rgba(255, 255, 255, 0.05); }
 
 .profile-tile { border-radius: 24px; padding: 14px; }
 .profile-tile:hover { background: rgba(255, 255, 255, 0.06); }
-.avatar-ring { border-radius: 999px; padding: 4px; background-image: linear-gradient(135deg, #7C5CFF, #FF5E7E); }
+.avatar-ring { border-radius: 999px; padding: 4px; background: #45454B; }
+.profile-tile:hover .avatar-ring { background: #FF6A1A; }
 """
 
 

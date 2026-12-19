@@ -261,7 +261,7 @@ class MainWindow(Adw.ApplicationWindow):
 
         header = Adw.HeaderBar(title_widget=Adw.ViewSwitcher(stack=self.stack, policy=Adw.ViewSwitcherPolicy.WIDE),
                                css_classes=['compact'])
-        header.pack_start(logo(13))
+        header.pack_start(logo(16))
         # As páginas empilhadas (artista, playlist) não têm cabeçalho próprio: o "voltar" fica aqui.
         self.back_button = Gtk.Button(icon_name='go-previous-symbolic', tooltip_text='Voltar', visible=False)
         self.back_button.connect('clicked', lambda *_: self.stack.get_visible_child().pop())
