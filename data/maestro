@@ -1,0 +1,5 @@
+#!/bin/sh
+export PYTHONPATH="/usr/lib/maestro${PYTHONPATH:+:$PYTHONPATH}"
+# Poucas "arenas" de memória por thread: buscas em paralelo não deixam memória presa.
+export MALLOC_ARENA_MAX="${MALLOC_ARENA_MAX:-2}"
+exec /usr/bin/python3 -m maestro "$@"

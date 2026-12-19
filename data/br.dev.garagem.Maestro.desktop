@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Maestro
+GenericName=Player de música
+Comment=Suas músicas, seu algoritmo, com perfis separados
+Exec=maestro
+Icon=br.dev.garagem.Maestro
+Categories=AudioVideo;Audio;Player;
+Keywords=música;music;youtube;player;
+StartupNotify=true
