@@ -12,7 +12,7 @@ from gi.repository import GLib, GObject
 
 from . import catalog
 from .player import Player
-from .recommender import Recommender
+from .recommender import DISCOVERY_DEFAULT, Recommender
 from .resolver import Resolver
 from .store import Store
 
@@ -29,6 +29,7 @@ class Session(GObject.Object):
         'loading': (GObject.SignalFlags.RUN_FIRST, None, (bool,)),
         'notice': (GObject.SignalFlags.RUN_FIRST, None, (str,)),
         'dj-changed': (GObject.SignalFlags.RUN_FIRST, None, ()),
+        'discovery-changed': (GObject.SignalFlags.RUN_FIRST, None, ()),
     }
 
     def __init__(self, profile, db_path, module_paths):
@@ -238,8 +239,15 @@ class Session(GObject.Object):
         self._on_failure(message)
 
     def _on_failure(self, message):
-        print(f'[maestro] falha ao tocar: {message}')
+        print(f'[maestro] falha ao tocar: {message}', flush=True)
         track = self.current
+        # Verificação anti-robô do YouTube: vale para a conexão inteira, não para a faixa.
+        # Insistir ou pular faixas só faz mais pedidos e prolonga o bloqueio.
+        if 'not a bot' in message or 'Sign in to confirm' in message:
+            self._failures = 0
+            self.emit('notice', 'O YouTube pausou o acesso desta conexão por excesso de pedidos. '
+                                'Costuma voltar sozinho em algumas horas.')
+            return
         # O YouTube às vezes recusa (403) uma URL boa: resolve de novo e, se insistir,
         # tenta outro formato de áudio antes de pular a faixa.
         if track:
@@ -268,7 +276,21 @@ class Session(GObject.Object):
         self._set_dj(False)
         self.emit('notice', 'O DJ não conseguiu escolher agora. Verifique a internet.')
 
-    def _replan(self, then_play=False):
+    @property
+    def discovery(self):
+        return self.store.get('dj_discovery', DISCOVERY_DEFAULT)
+
+    def set_discovery(self, value):
+        """Fader da mesa: muda o quanto o DJ arrisca e refaz as próximas na hora."""
+        value = round(min(1.0, max(0.0, value)), 2)
+        if value == self.discovery:
+            return
+        self.store.put('dj_discovery', value)
+        self.emit('discovery-changed')
+        if self.dj_active and self.current:
+            self._replan(fresh=True)
+
+    def _replan(self, then_play=False, fresh=False):
         """Refaz as próximas do DJ a partir da faixa atual, mantendo o que você escolheu."""
         focus = self.current
         if not focus:
@@ -279,7 +301,7 @@ class Session(GObject.Object):
         keep = [t for t in upcoming if not t.get('dj')]
         # A próxima já resolvida fica, a menos que você tenha pulado cedo (mudou o clima).
         first_dj = next((t for t in upcoming if t.get('dj')), None)
-        if first_dj and not self._skipped_early and not then_play:
+        if first_dj and not self._skipped_early and not then_play and not fresh:
             keep.append(first_dj)
         exclude = {t['video_id'] for t in [*self.queue, *self.dj_history]}
         self.dj_thinking = True
@@ -302,4 +324,4 @@ class Session(GObject.Object):
             else:
                 self._prefetch()
 
-        catalog.run_async(self.recommender.dj, done, focus, exclude, DJ_AHEAD)
+        catalog.run_async(self.recommender.dj, done, focus, exclude, DJ_AHEAD, self.discovery)

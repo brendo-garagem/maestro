@@ -7,7 +7,7 @@ ROOT=$(mktemp -d)
 trap 'rm -rf "$ROOT"' EXIT
 LIB="$ROOT/usr/lib/maestro"
 
-for f in maestro/*.py maestro/logo.svg; do install -Dm644 "$f" "$LIB/$f"; done
+for f in maestro/*.py maestro/logo.svg maestro/simbolo.svg maestro/fonts/*; do install -Dm644 "$f" "$LIB/$f"; done
 # Só bibliotecas Python puras; o resto vem dos pacotes do sistema (Depends).
 python3 -m pip install --quiet --no-deps --no-compile --disable-pip-version-check \
     --target "$LIB/vendor" ytmusicapi yt-dlp yt-dlp-ejs

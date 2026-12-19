@@ -41,6 +41,9 @@ YouTube** (atualiza o yt-dlp em `~/.local/share/maestro/vendor`).
 - `design/marca/manual/index.html`: manual de identidade visual (símbolo, cores, tipografia, voz e
   aplicações).
 - `tools/make-icons.py`: gera os ícones de interface a partir de `design/icons.py`.
+- `maestro/fonts/`: Big Shoulders Display (OFL, licença em `OFL.txt`), registrada só para o processo
+  do app em `install_theme()`; é a fonte dos títulos em caixa-alta. O tema fica no CSS de
+  `maestro/widgets.py`; capturas das telas em `design/telas/`.
 
 ## Rodar do código-fonte
 

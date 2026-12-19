@@ -24,6 +24,9 @@ RELATED_MAX_AGE = 3 * 24 * 3600
 EARLY_SKIP = 30
 
 
+DISCOVERY_DEFAULT = 0.3  # posição inicial do fader: equivale aos pesos de antes
+
+
 def artist_key(track):
     first = track['artists'][0] if track.get('artists') else {}
     return first.get('id') or (first.get('name') or '').lower()
@@ -218,20 +221,24 @@ class Recommender:
                 mixes.append((f'Porque você curtiu “{focus["title"]}”', artist_names(focus), radio))
         return mixes
 
-    def radio(self, focus, exclude=(), size=15, taste=None):
-        """Continuação infinita a partir de uma faixa, temperada pelo gosto do perfil."""
+    def radio(self, focus, exclude=(), size=15, taste=None, discovery=DISCOVERY_DEFAULT):
+        """Continuação infinita a partir de uma faixa, temperada pelo gosto do perfil.
+
+        `discovery` (0 a 1) é o fader "Familiar ↔ Descobertas" da mesa do DJ: em 0 prefere o que
+        você já ouve e os mesmos artistas; em 1, artistas e faixas novas."""
         taste = taste or Taste(self.store)
         seeds = [(focus['video_id'], 3.0)]
         seeds += [(s, 1.0) for s in taste.seeds(2, exclude={focus['video_id']})]
         support = self._candidates(seeds)
-        weights = dict(artist=0.4, novelty=0.15, known=0.2)
+        d = min(1.0, max(0.0, discovery))
+        weights = dict(artist=0.5 - 0.4 * d, novelty=0.05 + 0.55 * d, known=0.35 - 0.35 * d)
         ranked = self._rank(taste, support, weights, set(exclude) | {focus['video_id']}, focus=focus)
         return self._diversify(ranked, size)
 
-    def dj(self, focus, exclude=(), size=8):
+    def dj(self, focus, exclude=(), size=8, discovery=DISCOVERY_DEFAULT):
         """Próximas do DJ: parte da música atual e reage na hora ao que foi pulado ou curtido
         (o gosto é recalculado a cada chamada, já com os eventos desta sessão)."""
-        return [{**t, 'dj': True} for t in self.radio(focus, exclude, size)]
+        return [{**t, 'dj': True} for t in self.radio(focus, exclude, size, discovery=discovery)]
 
     def starter(self):
         """Faixa para o DJ começar sozinho: uma querida, ou algo em alta no primeiro uso."""

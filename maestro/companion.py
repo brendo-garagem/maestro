@@ -45,13 +45,14 @@ CSS = b"""
 .pip-title { font-weight: 800; font-size: 1.1em; }
 .pip-artist { color: rgba(255,255,255,0.78); }
 .pip-queue .pip-reason { color: #FF6A1A; font-size: 0.85em; }
-.pip-heading { font-weight: 800; font-size: 1.05em; }
+.pip-heading { font-weight: 800; font-size: 0.8em; letter-spacing: 0.14em; color: #A3A19B; }
 .pip-queue list, .pip-queue row { background: none; }
 .pip-queue row { border-radius: 10px; }
 .pip-queue row:hover { background: rgba(255,255,255,0.08); }
-.pip-overlay scale trough { min-height: 3px; border-radius: 99px; background: rgba(255,255,255,0.25); }
-.pip-overlay scale highlight { border-radius: 99px; background: #FF6A1A; }
-.pip-overlay scale slider { min-width: 10px; min-height: 10px; background: #F2F0EB; border: none; }
+.pip-overlay scale trough { min-height: 4px; border-radius: 2px; background: rgba(255,255,255,0.22); }
+.pip-overlay scale highlight { border-radius: 2px; background: #FF6A1A; }
+.pip-overlay scale slider { min-width: 8px; min-height: 14px; border-radius: 3px; background: #F2F0EB;
+                            border: none; box-shadow: inset 0 -2px #C9C6BE; }
 """
 
 
@@ -160,7 +161,7 @@ class PipWindow(Gtk.Window):
         self.queue_list = Gtk.ListBox(selection_mode=Gtk.SelectionMode.NONE)
         self.queue_list.connect('row-activated', lambda _l, row: companion.remote.call(
             APP_IFACE, 'JumpTo', GLib.Variant('(i)', (row.offset,))))
-        heading = Gtk.Label(label='A seguir', xalign=0, margin_start=10)
+        heading = Gtk.Label(label='A SEGUIR', xalign=0, margin_start=10)
         heading.get_style_context().add_class('pip-heading')
         queue_page = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4, margin_bottom=8)
         queue_page.get_style_context().add_class('pip-queue')

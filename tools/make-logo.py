@@ -7,7 +7,7 @@ O nome "MAESTRO" vem da fonte Big Shoulders Display (OFL, fonts.google.com/speci
 convertida em contornos para o app não depender da fonte.
 
 Uso: tools/make-logo.py caminho/BigShouldersDisplay[wght].ttf   (precisa de fonttools e do Inkscape)
-Saídas: maestro/logo.svg, os ícones do app em data/icons/ e os arquivos-mestre em design/marca/.
+Saídas: maestro/logo.svg, maestro/simbolo.svg, os ícones do app em data/icons/ e os arquivos-mestre em design/marca/.
 Manual da marca: design/marca/manual/index.html.
 """
 import re
@@ -133,6 +133,7 @@ def main(fonte_path):
     MARCA.mkdir(parents=True, exist_ok=True)
     saidas = {
         MARCA / 'simbolo-escuro.svg': svg(24, 24, simbolo(PAPEL, TRILHO, SINAL)),
+        ROOT / 'maestro' / 'simbolo.svg': svg(24, 24, simbolo(PAPEL, TRILHO, SINAL)),
         MARCA / 'simbolo-claro.svg': svg(24, 24, simbolo(CABINE, TRILHO_CLARO, SINAL)),
         MARCA / 'simbolo-mono.svg': svg(24, 24, simbolo(CABINE, CABINE, CABINE, mono=True)),
         MARCA / 'icone-app.svg': icone_app(),

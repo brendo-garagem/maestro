@@ -227,6 +227,106 @@ button.ctl:focus-visible{outline:2px solid var(--pap);outline-offset:3px}
 @media(max-width:700px){.files div{grid-template-columns:minmax(0,1fr);gap:4px}}
 footer{color:var(--mut);font-size:14px}
 @media(prefers-reduced-motion:reduce){#anim .k,#anim path.v{transition:none}}
+
+/* ---------- Interface ---------- */
+.anat{margin:0;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:start}
+.shot{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--lin);background:var(--pai)}
+.shot img{display:block;width:100%;height:auto}
+.pin{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:8px;background:var(--sin);color:var(--cab);display:grid;place-items:center;font:800 16px/1 "Big Shoulders Display",Impact,sans-serif;box-shadow:0 0 0 3px var(--cab)}
+.legend{list-style:none;margin:0;padding:0;display:grid;gap:2px;counter-reset:l}
+.legend li{counter-increment:l;display:grid;grid-template-columns:34px minmax(0,1fr);gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--lin);font-size:15px;color:var(--mut)}
+.legend li::before{content:counter(l);grid-row:span 2;width:26px;height:26px;border-radius:7px;background:var(--pai2);color:var(--sin);display:grid;place-items:center;font:800 15px/1 "Big Shoulders Display",Impact,sans-serif}
+.legend b{color:var(--pap);font-weight:600}
+.subhead{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:clamp(44px,6vw,72px) 0 18px}
+.subhead h3{font:800 clamp(28px,3.4vw,40px)/1 "Big Shoulders Display",Impact,sans-serif;text-transform:uppercase}
+.subhead p{color:var(--mut);font-size:15px;margin:0;max-width:52ch}
+.comps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.comp{background:var(--pai);border-radius:16px;display:grid;grid-template-rows:auto 1fr;overflow:hidden}
+.comp .demo{min-height:210px;display:grid;place-items:center;padding:28px;background:var(--cab);border-bottom:1px solid var(--lin)}
+.comp .txt{padding:20px 22px 8px;display:grid;gap:8px;align-content:start}
+.comp .txt>p{color:var(--mut);font-size:15px;margin:0}
+.comp .spec div{padding:10px 0;font-size:14px}
+.tag{font:700 11px/1 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.tag.on{color:var(--sin)}
+.e{--ease:cubic-bezier(.2,.8,.2,1)}
+/* onda */
+.wv{width:min(100%,460px);display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:12px;align-items:center;font:600 13px/1 Inter,sans-serif;color:var(--mut);font-variant-numeric:tabular-nums}
+.wv .t1{text-align:right}.wv .t1.prev{color:var(--sin)}
+.bars{height:38px;display:flex;align-items:center;gap:2px;cursor:pointer;outline:none;border-radius:4px}
+.bars:focus-visible{box-shadow:0 0 0 2px var(--sin)}
+.bars i{flex:1;min-width:2px;background:var(--tri);border-radius:1px}
+.bars i.p{background:var(--sin)}.bars i.h{background:#8A8884}
+/* fader */
+.fd{width:min(100%,340px);display:grid;gap:10px}
+.fd .ends{display:flex;justify-content:space-between}
+.fd input{-webkit-appearance:none;appearance:none;width:100%;height:20px;background:transparent;margin:0;cursor:pointer}
+.fd input::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--sin) var(--v),var(--tri) var(--v))}
+.fd input::-moz-range-track{height:4px;border-radius:2px;background:var(--tri)}
+.fd input::-moz-range-progress{height:4px;border-radius:2px;background:var(--sin)}
+.fd input::-webkit-slider-thumb{-webkit-appearance:none;width:10px;height:18px;margin-top:-7px;border-radius:3px;background:var(--pap);box-shadow:inset 0 -2px var(--tric);border:0}
+.fd input::-moz-range-thumb{width:10px;height:18px;border-radius:3px;background:var(--pap);box-shadow:inset 0 -2px var(--tric);border:0}
+.fd input:focus-visible{outline:2px solid var(--sin);outline-offset:4px;border-radius:4px}
+.fd .ticks{display:flex;justify-content:space-between;padding:0 4px;margin-top:-6px}.fd .ticks i{width:1px;height:6px;background:var(--tri)}
+.fd .hint{color:var(--mut);font-size:14px}
+.fd .mixbar{display:flex;height:8px;border-radius:2px;overflow:hidden;background:var(--tri)}
+.fd .mixbar i{background:var(--tric);transition:width 180ms var(--ease,ease)}
+.fd .mixbar i+i{background:var(--sin)}
+.fd .count{font-size:13px;color:var(--mut);display:flex;justify-content:space-between}
+/* caixote */
+.cr{width:220px;padding:12px;border-radius:16px;cursor:pointer;transition:background 180ms cubic-bezier(.2,.8,.2,1);outline:none}
+.cr:hover,.cr:focus-visible{background:var(--pai)}
+.cr:focus-visible{box-shadow:0 0 0 2px var(--sin)}
+.cr .stk{position:relative;height:170px}
+.cr .c{position:absolute;bottom:0;width:150px;height:150px;border-radius:10px;box-shadow:0 6px 14px rgba(0,0,0,.45);transition:transform 220ms cubic-bezier(.2,.8,.2,1),opacity 220ms}
+.cr .c1{left:18px;background:linear-gradient(150deg,#d9d4c8,#8f8a80)}
+.cr .c2{left:27px;bottom:9px;background:linear-gradient(150deg,#3a4a52,#1d2428);opacity:.85}
+.cr .c3{left:36px;bottom:18px;background:linear-gradient(150deg,#5a3a2c,#2a1c16);opacity:.6}
+.cr:hover .c1,.cr:focus-visible .c1{transform:translate(-6px,2px) rotate(-3deg)}
+.cr:hover .c2,.cr:focus-visible .c2{transform:translate(10px,-4px) rotate(4deg);opacity:1}
+.cr:hover .c3,.cr:focus-visible .c3{transform:translate(24px,-6px) rotate(9deg);opacity:1}
+.cr .pl{position:absolute;right:16px;bottom:6px;width:40px;height:40px;border-radius:10px;background:var(--sin);display:grid;place-items:center;opacity:0;transform:translateY(8px);transition:opacity 180ms cubic-bezier(.2,.8,.2,1),transform 180ms cubic-bezier(.2,.8,.2,1)}
+.cr .pl svg{width:16px;height:16px;fill:var(--cab)}
+.cr:hover .pl,.cr:focus-visible .pl{opacity:1;transform:none}
+.cr b{display:block;margin-top:10px;font:800 23px/1 "Big Shoulders Display",Impact,sans-serif;text-transform:uppercase}
+.cr small{display:block;color:var(--mut);font-size:13px;margin-top:4px}
+/* faixas */
+.tl{width:min(100%,440px);display:grid}
+.tl button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:24px 40px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 10px;border-radius:10px;cursor:pointer;box-shadow:inset 0 -1px rgba(255,255,255,.05);transition:background 180ms cubic-bezier(.2,.8,.2,1)}
+.tl button:last-child{box-shadow:none}
+.tl button:hover,.tl button:focus-visible{background:var(--pai);box-shadow:none}
+.tl button:focus-visible{outline:2px solid var(--sin);outline-offset:-2px}
+.tl .n{position:relative;text-align:center;color:var(--mut);font-variant-numeric:tabular-nums;font-size:14px}
+.tl .n svg{position:absolute;inset:0;margin:auto;width:12px;height:12px;fill:var(--sin);opacity:0;transition:opacity 120ms}
+.tl .n span{transition:opacity 120ms}
+.tl button:hover .n span,.tl button:focus-visible .n span{opacity:0}
+.tl button:hover .n svg,.tl button:focus-visible .n svg{opacity:1}
+.tl i{width:40px;height:40px;border-radius:6px}
+.tl strong{display:block;font-weight:500;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tl em{display:block;font-style:normal;color:var(--mut);font-size:13px}
+.tl time{color:var(--mut);font-size:13px;font-variant-numeric:tabular-nums}
+/* canais */
+.rl{display:grid;gap:4px;width:84px;padding:12px 0;background:#0B0B0C;border-radius:14px;box-shadow:inset -1px 0 rgba(255,255,255,.06)}
+.rl button{all:unset;margin:0 8px;padding:10px 0 8px;border-radius:12px;display:grid;justify-items:center;gap:4px;color:var(--mut);font:700 11.5px/1.2 Inter,sans-serif;cursor:pointer;box-shadow:inset 3px 0 transparent;transition:color 180ms cubic-bezier(.2,.8,.2,1),background 180ms cubic-bezier(.2,.8,.2,1),box-shadow 180ms cubic-bezier(.2,.8,.2,1)}
+.rl button svg{width:20px;height:20px;fill:currentColor}
+.rl button:hover{color:var(--pap);background:var(--pai)}
+.rl button[aria-pressed=true]{color:var(--pap);background:var(--pai);box-shadow:inset 3px 0 var(--sin)}
+.rl button[aria-pressed=true] svg{fill:var(--sin)}
+.rl button:focus-visible{outline:2px solid var(--sin);outline-offset:-2px}
+/* botões */
+.bt{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center}
+.bt button{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 16px;border-radius:10px;font:700 15px/1 Inter,sans-serif;cursor:pointer;transition:background 180ms cubic-bezier(.2,.8,.2,1),box-shadow 180ms cubic-bezier(.2,.8,.2,1),transform 180ms cubic-bezier(.2,.8,.2,1)}
+.bt button svg{width:16px;height:16px;fill:currentColor}
+.bt .pri{background:var(--sin);color:var(--cab)}.bt .pri:hover{background:#FF7D36}.bt .pri:active{background:#E85A0E;transform:translateY(1px)}
+.bt .gho{color:var(--pap);box-shadow:inset 0 0 0 1px var(--tri)}.bt .gho:hover{box-shadow:inset 0 0 0 1px var(--tric);background:rgba(255,255,255,.04)}.bt .gho:active{transform:translateY(1px)}
+.bt .sq{width:46px;height:46px;padding:0;justify-content:center;border-radius:12px;background:var(--sin);color:var(--cab)}.bt .sq:hover{background:#FF7D36}.bt .sq:active{transform:translateY(1px)}
+.bt button:focus-visible{outline:2px solid var(--pap);outline-offset:3px}
+.screens{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.screens figure{margin:0;border-radius:16px;overflow:hidden;background:var(--pai);border:1px solid var(--lin)}
+.screens img{display:block;width:100%;height:auto}
+.screens figcaption{padding:12px 16px;font-size:14px;color:var(--mut);border-top:1px solid var(--lin)}
+.screens figcaption b{color:var(--pap);font-weight:600}
+@media(max-width:980px){.anat,.comps,.screens{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.cr .c,.cr .pl,.tl .n svg,.tl .n span,.rl button,.bt button,.fd .mixbar i{transition:none}}
 </style>
 </head>
 <body>
@@ -266,7 +366,7 @@ footer{color:var(--mut);font-size:14px}
     </div>
   </div>
   <nav class="scroll" aria-label="Seções">
-    <a href="#ideia">Ideia</a><a href="#simbolo">Símbolo</a><a href="#versoes">Versões</a><a href="#protecao">Proteção</a><a href="#nao">Não faça</a><a href="#cores">Cores</a><a href="#tipo">Tipografia</a><a href="#icones">Ícones</a><a href="#movimento">Movimento</a><a href="#voz">Voz</a><a href="#aplicacoes">Aplicações</a><a href="#arquivos">Arquivos</a>
+    <a href="#ideia">Ideia</a><a href="#simbolo">Símbolo</a><a href="#versoes">Versões</a><a href="#protecao">Proteção</a><a href="#nao">Não faça</a><a href="#cores">Cores</a><a href="#tipo">Tipografia</a><a href="#icones">Ícones</a><a href="#movimento">Movimento</a><a href="#interface">Interface</a><a href="#voz">Voz</a><a href="#aplicacoes">Aplicações</a><a href="#arquivos">Arquivos</a>
   </nav>
 </header>
 
@@ -447,6 +547,88 @@ footer{color:var(--mut);font-size:14px}
   </div>
 </section>
 
+<section class="band" id="interface">
+  <div class="in">
+    <div class="head"><h2>Interface</h2><p>O app é a própria mesa de som. Os canais ficam numa barra lateral, o DJ tem uma mesa com um fader de verdade, os mixes são caixotes de discos e a fila é um setlist com hora marcada. A marca deixa de ser só cor: vira o jeito de usar.</p></div>
+
+    <figure class="anat">
+      <div class="shot">
+        <img src="telas/inicio-tocando.jpg" width="1440" height="813" alt="Tela inicial do Maestro tocando: barra de canais à esquerda, mesa do DJ no topo, mixes em caixotes, setlist à direita e a onda de progresso no player.">
+        <span class="pin" style="left:2.9%;top:19%">1</span>
+        <span class="pin" style="left:26%;top:22.5%">2</span>
+        <span class="pin" style="left:50.5%;top:23.5%">3</span>
+        <span class="pin" style="left:8.5%;top:58%">4</span>
+        <span class="pin" style="left:76.5%;top:10%">5</span>
+        <span class="pin" style="left:31%;top:96%">6</span>
+      </div>
+      <ol class="legend">
+        <li><b>Canais</b>Início, Buscar, Biblioteca e Histórico numa barra lateral. O canal ativo acende o LED laranja; o perfil fica embaixo.</li>
+        <li><b>Mesa do DJ</b>O que está no ar, em letra de painel, com o motivo da escolha e os botões Pular e Curti.</li>
+        <li><b>Fader Familiar ↔ Descobertas</b>Controla o quanto o DJ arrisca. Soltou, as próximas são refeitas.</li>
+        <li><b>Caixotes</b>Cada mix é um caixote de discos. Clique abre o mix; o ▶ toca direto.</li>
+        <li><b>Setlist</b>A fila com a hora em que cada faixa entra e o motivo de cada escolha.</li>
+        <li><b>Onda</b>O progresso em barras. Passe o mouse para ver o tempo; clique para ir até lá.</li>
+      </ol>
+    </figure>
+
+    <div class="subhead"><h3>Componentes</h3><p>Passe o mouse, clique e use o teclado: as demonstrações abaixo se comportam como no app.</p></div>
+    <div class="comps e">
+      <article class="comp">
+        <div class="demo"><div class="wv"><span class="t1" id="wv-t1">0:00</span><div class="bars" id="wv" role="slider" tabindex="0" aria-label="Progresso da faixa" aria-valuemin="0" aria-valuemax="219" aria-valuenow="0"></div><span>3:39</span></div></div>
+        <div class="txt"><span class="tag">Player</span><h3>Onda de progresso</h3><p>Substitui a barra de progresso. O que já tocou fica em Sinal; o mouse clareia as barras até onde o clique levaria e o tempo da esquerda mostra esse ponto, também em Sinal.</p>
+          <div class="spec"><div><span>Barras</span><b>3 px, espaço de 2 px, altura de 36 px</b></div><div><span>Cores</span><b>Tocado Sinal · prévia #8A8884 · resto Trilho</b></div><div><span>Desenho</span><b>Fixo por faixa (vem do id da música)</b></div></div></div>
+      </article>
+      <article class="comp">
+        <div class="demo"><div class="fd" id="fd"><div class="ends"><span class="tag">Familiar</span><span class="tag">Descobertas</span></div><input type="range" min="0" max="100" value="30" step="5" aria-label="Quanto o DJ arrisca nas próximas"><div class="ticks"><i></i><i></i><i></i><i></i><i></i></div><span class="hint"></span><div class="mixbar" aria-hidden="true"><i></i><i></i></div><div class="count"><span></span><span></span></div></div></div>
+        <div class="txt"><span class="tag on">Mesa do DJ</span><h3>Fader Familiar ↔ Descobertas</h3><p>O fader da marca virou controle. À esquerda, o DJ prefere o que você já ouve; à direita, artistas e músicas novas. A mudança vale 450 ms depois que você solta, para não pedir faixas a cada milímetro.</p>
+          <div class="spec"><div><span>Botão</span><b>Tampa de fader 10 × 16 px, Papel</b></div><div><span>Trilho</span><b>4 px, Trilho com o trecho ativo em Sinal</b></div><div><span>Onde aparece</span><b>Mesa do Início e Setlist</b></div></div></div>
+      </article>
+      <article class="comp">
+        <div class="demo"><div class="cr" tabindex="0" role="button" aria-label="Abrir o mix Seu mix de MPB"><div class="stk"><span class="c c3"></span><span class="c c2"></span><span class="c c1"></span><span class="pl"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9.5-5.5z"/></svg></span></div><b>Seu mix de MPB</b><small>11 faixas · 14 min</small></div></div>
+        <div class="txt"><span class="tag">Início</span><h3>Caixote de mix</h3><p>Três capas empilhadas, como discos num caixote. No hover as capas se abrem em leque e o ▶ sobe como um fader. Clique no caixote abre a página do mix; o ▶ toca na hora.</p>
+          <div class="spec"><div><span>Capas</span><b>150 px, deslocadas 9 px, opacidade 100 · 85 · 60%</b></div><div><span>Leque</span><b>−3°, 4°, 9° em 220 ms</b></div><div><span>Botão ▶</span><b>40 px, raio 10, sobe 8 px em 180 ms</b></div></div></div>
+      </article>
+      <article class="comp">
+        <div class="demo"><div class="tl">
+          <button type="button"><span class="n"><span>1</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9.5-5.5z"/></svg></span><i style="background:linear-gradient(150deg,#d9d4c8,#8f8a80)"></i><span><strong>Ponta de Areia</strong><em>Milton Nascimento</em></span><time>4:00</time></button>
+          <button type="button"><span class="n"><span>2</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9.5-5.5z"/></svg></span><i style="background:linear-gradient(150deg,#3a4a52,#1d2428)"></i><span><strong>Clube da Esquina nº 2</strong><em>Milton Nascimento, Lô Borges</em></span><time>5:03</time></button>
+          <button type="button"><span class="n"><span>3</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9.5-5.5z"/></svg></span><i style="background:linear-gradient(150deg,#5a3a2c,#2a1c16)"></i><span><strong>Tudo que Você Podia Ser</strong><em>Milton Nascimento</em></span><time>2:57</time></button>
+        </div></div>
+        <div class="txt"><span class="tag">Listas</span><h3>Linha de faixa</h3><p>Lista numerada, com uma linha fina entre as faixas. No hover a linha ganha fundo Painel e o número dá lugar ao ▶ em Sinal. A duração fica à direita, em algarismos de mesma largura.</p>
+          <div class="spec"><div><span>Capa</span><b>44 px, raio 6</b></div><div><span>Separador</span><b>1 px, branco a 5%</b></div><div><span>Troca número → ▶</span><b>120 ms</b></div></div></div>
+      </article>
+      <article class="comp">
+        <div class="demo"><div class="rl" id="rl">
+          <button type="button" aria-pressed="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 1.5 7v7.5h4.5v-4h4v4h4.5V7z"/></svg>Início</button>
+          <button type="button" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 1.5a5 5 0 1 0 3 9l3.5 3.5 1.5-1.5-3.5-3.5a5 5 0 0 0-4.5-7.5zm0 2a3 3 0 1 1 0 6 3 3 0 0 1 0-6z"/></svg>Buscar</button>
+          <button type="button" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h2v12H2zM6 2h2v12H6zM9.5 2.6l1.9-.6 3.4 11.4-1.9.6z"/></svg>Biblioteca</button>
+        </div></div>
+        <div class="txt"><span class="tag">Navegação</span><h3>Canal</h3><p>Cada seção é um canal da mesa. O ativo acende um LED de 3 px à esquerda e o ícone em Sinal; os outros ficam em cinza até o hover. Clique para trocar.</p>
+          <div class="spec"><div><span>Barra</span><b>84 px, fundo #0B0B0C</b></div><div><span>Item</span><b>Ícone 20 px + rótulo 11,5 px, raio 12</b></div><div><span>Transição</span><b>180 ms, cor e fundo</b></div></div></div>
+      </article>
+      <article class="comp">
+        <div class="demo"><div class="bt">
+          <button type="button" class="pri"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9.5-5.5z"/></svg>Tocar</button>
+          <button type="button" class="gho"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11 2l3 2.5L11 7V5.5H9.6L5.9 11H2V9.5h3.1l3.7-5.5H11zM2 4h3.1l1.3 1.9-.9 1.3L4.3 5.5H2zm7.5 6.5H11V9l3 2.5-3 2.5v-1.5H9.4l-1.4-2 .9-1.3z"/></svg>Embaralhar</button>
+          <button type="button" class="sq" aria-label="Tocar"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9.5-5.5z"/></svg></button>
+        </div></div>
+        <div class="txt"><span class="tag">Ações</span><h3>Botões</h3><p>Um primário por área, em Sinal com texto Cabine. O resto é contorno em Trilho, que clareia no hover. Ao clicar, o botão afunda 1 px, como uma tecla.</p>
+          <div class="spec"><div><span>Primário</span><b>Sinal · hover #FF7D36 · pressionado #E85A0E</b></div><div><span>Contorno</span><b>1 px Trilho · hover Trilho claro</b></div><div><span>Tocar do player</span><b>46 px, raio 12</b></div></div></div>
+      </article>
+    </div>
+
+    <div class="subhead"><h3>Regras da tela</h3></div>
+    <div class="rules">
+      <div><h3>Um laranja por área</h3><p>Em cada bloco só uma coisa é Sinal: a ação principal ou o que está no ar. Se dois botões disputam o laranja, um deles vira contorno.</p></div>
+      <div><h3>O motivo sempre à vista</h3><p>Toda faixa escolhida pelo DJ mostra por quê, em Sinal: na mesa, no setlist e no player flutuante. Nunca esconda o motivo num menu.</p></div>
+      <div><h3>Títulos de painel, texto de leitura</h3><p>Seções, nomes de artista e o que está no ar vão em Big Shoulders, em maiúsculas. Nomes de música em listas, legendas e botões ficam na fonte do sistema.</p></div>
+      <div><h3>O hover revela, não enfeita</h3><p>O mouse mostra o que dá para fazer ali (▶, remover, prévia do tempo). Nada pisca ou cresce só para chamar atenção.</p></div>
+      <div><h3>Movimento de fader</h3><p>180 ms, curva (.2, .8, .2, 1), em linha reta. O leque dos caixotes é a única rotação. Com animações desligadas no sistema, nada se move.</p></div>
+      <div><h3>Cabine, Painel, Painel 2</h3><p>Fundo da janela em Cabine, blocos em Painel, popovers e realces em Painel 2. Bordas são linhas de 1 px, não sombras.</p></div>
+    </div>
+  </div>
+</section>
+
 <section class="band" id="voz">
   <div class="in">
     <div class="head"><h2>Voz</h2><p>O Maestro fala como um DJ de confiança: pouco, direto e sempre com o motivo. Português do Brasil, frases curtas e sem ponto de exclamação.</p></div>
@@ -469,35 +651,15 @@ footer{color:var(--mut);font-size:14px}
 
 <section class="band" id="aplicacoes">
   <div class="in">
-    <div class="head"><h2>Aplicações</h2><p>Como a marca aparece no app e no sistema. As telas são estudos para orientar a troca do tema atual (roxo e rosa) pelo da Cabine. Capas e nomes de músicas são exemplos.</p></div>
+    <div class="head"><h2>Aplicações</h2><p>Como a marca aparece no app e no sistema. As telas grandes são capturas do app rodando; as capas vêm do catálogo do YouTube Music e só ilustram. As peças menores são estudos para o sistema.</p></div>
+    <div class="screens" style="margin-bottom:12px">
+      <figure><img src="telas/inicio.jpg" width="1440" height="813" loading="lazy" alt="Início sem música tocando: a mesa convida a começar o DJ, com o fader ao lado e os mixes em caixotes."><figcaption><b>Início, nada no ar.</b> A mesa convida a começar o DJ; o fader já pode ser ajustado.</figcaption></figure>
+      <figure><img src="telas/mix.jpg" width="1440" height="813" loading="lazy" alt="Página de um mix: caixote grande, título em maiúsculas, botões Tocar e Embaralhar e a lista numerada."><figcaption><b>Página do mix.</b> O caixote parado, o título em letra de painel e a lista numerada.</figcaption></figure>
+      <figure><img src="telas/busca.jpg" width="1440" height="813" loading="lazy" alt="Busca com título O que vamos ouvir, campo grande, artistas e músicas."><figcaption><b>Busca.</b> A pergunta em letra de painel e um campo grande que acende em Sinal ao digitar.</figcaption></figure>
+      <figure><img src="telas/artista.jpg" width="1440" height="813" loading="lazy" alt="Página de artista com foto redonda, nome grande, botões e lista Populares; uma linha mostra o ▶ no lugar do número."><figcaption><b>Artista.</b> Uma linha em hover mostra o ▶ no lugar do número; à direita, o setlist com o fader.</figcaption></figure>
+    </div>
     <div class="apps">
-      <figure class="span6"><div class="stage">
-        <div class="win">
-          <div class="hb"><div class="sig"><svg><use href="#m-esc"/></svg><span>MAESTRO</span></div><div class="tabs"><span class="on">Início</span><span>Buscar</span><span>Biblioteca</span><span>Histórico</span></div><span class="dj">DJ</span></div>
-          <div class="body">
-            <main>
-              <div class="hero"><div><span class="disp">Boa noite, Brendo</span><p>O DJ continua de onde você parou: “Ponta de Areia”, mais calmo.</p></div><span class="go">Tocar o DJ</span></div>
-              <h3>Para hoje</h3>
-              <div class="row">
-                <div><i style="background:linear-gradient(135deg,#40302a,#1b1b1f)"></i>Mix da noite<small>Calmo, brasileiro</small></div>
-                <div><i style="background:linear-gradient(135deg,#2a3a3c,#1b1b1f)"></i>Descobertas<small>12 artistas novos</small></div>
-                <div><i style="background:linear-gradient(135deg,#3b2f40,#1b1b1f)"></i>De volta<small>Do seu histórico</small></div>
-                <div><i style="background:linear-gradient(135deg,#3c3a2a,#1b1b1f)"></i>Para correr<small>Mais energia</small></div>
-              </div>
-            </main>
-            <aside><h4>A seguir</h4>
-              <div class="q"><i style="background:#3a2c22"></i><div>Clube da Esquina nº 2<small>Mesmo clima</small></div></div>
-              <div class="q"><i style="background:#26343a"></i><div>Tudo que Você Podia Ser<small>Você curte Lô Borges</small></div></div>
-              <div class="q"><i style="background:#33293a"></i><div>Trem Azul<small>Do seu histórico</small></div></div>
-            </aside>
-          </div>
-          <div class="pb">
-            <div class="now"><i></i><div>Ponta de Areia<small>Milton Nascimento</small></div></div>
-            <div class="ctr"><svg><use href="#i-prev"/></svg><span class="play"><svg><use href="#i-pause"/></svg></span><svg><use href="#i-next"/></svg></div>
-            <div class="prog"><div class="bar"><i></i></div><small><span>1:24</span><span>3:41</span></small></div>
-          </div>
-        </div>
-      </div><figcaption><b>Janela principal.</b> Fundo Cabine, cartões em Painel, Sinal só no tocar, no progresso, no selo DJ e nos motivos da fila.</figcaption></figure>
+      
 
       <figure class="span3"><div class="stage" style="background:linear-gradient(#2b2836,#1c1b22)"><div class="dock"><i></i><svg><use href="#app"/></svg><i></i><i></i></div></div><figcaption><b>Dock do GNOME.</b> O ícone escuro se destaca entre ícones claros e coloridos.</figcaption></figure>
       <figure class="span3"><div class="stage"><div class="topbar"><span>Atividades</span><span>sex 19 dez 21:40</span><span class="tray"><span class="pill"><svg><use href="#m-mono-f"/></svg>Ponta de Areia</span><svg><use href="#i-volume"/></svg></span></div></div><figcaption><b>Barra superior.</b> Ícone simbólico na gaveta, recolorido pelo sistema.</figcaption></figure>
@@ -518,6 +680,9 @@ footer{color:var(--mut);font-size:14px}
       <div><code>simbolo-mono.svg</code><span>Uma cor (traços), para gravação e aplicações em uma cor</span></div>
       <div><code>simbolo-simbolico.svg</code><span>Ícone simbólico de 16 px do GNOME, só com preenchimento #222 para o sistema recolorir</span></div>
       <div><code>icone-app.svg</code><span>Ícone do app em 128 px (placa Painel)</span></div>
+      <div><code>maestro/cabine.py</code><span>Componentes da interface: onda, fader do DJ, caixotes e barra de canais</span></div>
+      <div><code>maestro/widgets.py</code><span>Tema do app (CSS com a paleta, tipos e movimento)</span></div>
+      <div><code>maestro/fonts/</code><span>Big Shoulders Display embutida no app, com a licença OFL</span></div>
       <div><code>maestro/logo.svg</code><span>Assinatura horizontal do app, com o nome já em curvas</span></div>
       <div><code>tools/make-logo.py</code><span>Gera todos os arquivos acima a partir das medidas da grade, da paleta e da fonte</span></div>
       <div><code>manual/index.html</code><span>Este manual</span></div>
@@ -570,6 +735,42 @@ $('pick').addEventListener('click',()=>{if(busy)return;busy=true;
   if(matchMedia('(prefers-reduced-motion: reduce)').matches){busy=false;return}
   seq.forEach((ys,i)=>setTimeout(()=>{set(ys);if(i==seq.length-1)busy=false},i*260));});
 }
+
+/* Interface: demonstrações */
+(()=>{
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fmt=t=>`${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,'0')}`;
+  const wv=document.getElementById('wv'), t1=document.getElementById('wv-t1');
+  if(wv){
+    const N=72, D=219; let pos=58, hov=null, seed=7;
+    const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+    const raw=Array.from({length:N},rnd);
+    const hs=raw.map((v,i)=>{const t=i/(N-1),s=(raw[Math.max(0,i-1)]+2*v+raw[Math.min(N-1,i+1)])/4,env=Math.min(1,t*9,(1-t)*7)*(.75+.25*Math.sin(t*7+1.3));return Math.max(.14,Math.min(1,env*(.35+.65*s)))});
+    wv.innerHTML=hs.map(h=>`<i style="height:${Math.round(h*100)}%"></i>`).join('');
+    const bars=[...wv.children];
+    const draw=()=>{const p=pos/D,h=hov;bars.forEach((b,i)=>{const t=(i+.5)/N;b.className=t<=p?'p':(h!=null&&t<=h?'h':'')});
+      t1.textContent=fmt(h!=null?h*D:pos);t1.classList.toggle('prev',h!=null);wv.setAttribute('aria-valuenow',Math.round(pos));wv.setAttribute('aria-valuetext',fmt(pos))};
+    const at=e=>{const r=wv.getBoundingClientRect();return Math.min(1,Math.max(0,(e.clientX-r.left)/r.width))};
+    wv.addEventListener('pointermove',e=>{hov=at(e);draw()});
+    wv.addEventListener('pointerleave',()=>{hov=null;draw()});
+    wv.addEventListener('click',e=>{pos=at(e)*D;draw()});
+    wv.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){pos=Math.min(D,Math.max(0,pos+(e.key==='ArrowRight'?10:-10)));draw();e.preventDefault()}});
+    draw();
+    if(!reduce)setInterval(()=>{pos=pos>=D?0:pos+1;if(document.visibilityState==='visible')draw()},1000);
+  }
+  const fd=document.getElementById('fd');
+  if(fd){
+    const inp=fd.querySelector('input'),hint=fd.querySelector('.hint'),[a,b]=fd.querySelectorAll('.mixbar i'),[c1,c2]=fd.querySelectorAll('.count span');
+    const up=()=>{const v=+inp.value;inp.style.setProperty('--v',v+'%');
+      hint.textContent=v<20?'Mais do que você já conhece':v<55?'Equilibrado: conhecidas com novidades':'Mais artistas e músicas novas';
+      const novas=Math.round(1+v/100*6),conh=8-novas;a.style.width=conh/8*100+'%';b.style.width=novas/8*100+'%';
+      c1.textContent=`${conh} conhecidas`;c2.textContent=`${novas} novas, nas próximas 8`};
+    inp.addEventListener('input',up);up();
+  }
+  const rl=document.getElementById('rl');
+  if(rl)rl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;rl.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+  document.querySelectorAll('.cr').forEach(c=>c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')e.preventDefault()}));
+})();
 </script>
 </body>
 </html>
