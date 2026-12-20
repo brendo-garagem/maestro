@@ -374,7 +374,7 @@ class Companion:
                                                  Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
         Gtk.Settings.get_default().set_property('gtk-application-prefer-dark-theme', True)
         if args.icon_dir:
-            Gtk.IconTheme.get_default().append_search_path(args.icon_dir)
+            Gtk.IconTheme.get_default().prepend_search_path(args.icon_dir)
 
         self.pip = PipWindow(self, args.title, args.state_file)
         self._build_indicator()

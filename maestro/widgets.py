@@ -245,7 +245,10 @@ def install_theme(icon_dir=None):
     provider.load_from_string(CSS)
     Gtk.StyleContext.add_provider_for_display(display, provider, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
     if icon_dir and Path(icon_dir).is_dir():
-        Gtk.IconTheme.get_for_display(display).add_search_path(str(icon_dir))
+        # Os ícones do próprio app vêm antes dos do sistema: um pacote antigo instalado em
+        # /usr/share/icons não pode esconder os ícones novos quando o app roda do código.
+        theme = Gtk.IconTheme.get_for_display(display)
+        theme.set_search_path([str(icon_dir), *[p for p in theme.get_search_path() if p != str(icon_dir)]])
 
 
 def _logo_ratio(path=LOGO):

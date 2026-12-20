@@ -37,7 +37,7 @@ class Session(GObject.Object):
         self.profile = profile
         self.store = Store(db_path)
         self.recommender = Recommender(self.store)
-        self.resolver = Resolver(module_paths)
+        self.resolver = Resolver(module_paths, self.store.get('youtube_login'))
         self.player = Player(f"Maestro — {profile['name']}")
         self.player.volume = self.store.get('volume', 0.8)
         self.player.set_output(self.store.get('output'))
@@ -164,6 +164,15 @@ class Session(GObject.Object):
             self.emit('notice', 'Entendido, essa não toca mais')
             self.next()
 
+    def set_youtube_login(self, spec):
+        """Usa (ou deixa de usar) o login do YouTube de um navegador nos pedidos de áudio."""
+        self.store.put('youtube_login', spec)
+        self.resolver.cookies = spec
+        self.resolver.cache.clear()
+        self._retries.clear()
+        if self.current and not self.player.playing:
+            self._start_current()
+
     def set_output(self, node_name):
         self.store.put('output', node_name)
         self.player.set_output(node_name)
@@ -245,8 +254,11 @@ class Session(GObject.Object):
         # Insistir ou pular faixas só faz mais pedidos e prolonga o bloqueio.
         if 'not a bot' in message or 'Sign in to confirm' in message:
             self._failures = 0
-            self.emit('notice', 'O YouTube pausou o acesso desta conexão por excesso de pedidos. '
-                                'Costuma voltar sozinho em algumas horas.')
+            if self.resolver.cookies:
+                self.emit('notice', 'O YouTube recusou mesmo com o login. Abra o YouTube no navegador '
+                                    'e confira se a conta está conectada.')
+            else:
+                self.emit('notice', 'O YouTube pediu login para tocar. Ligue em Menu › Login do YouTube.')
             return
         # O YouTube às vezes recusa (403) uma URL boa: resolve de novo e, se insistir,
         # tenta outro formato de áudio antes de pular a faixa.

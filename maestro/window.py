@@ -5,7 +5,7 @@ import time
 
 from gi.repository import Adw, Gio, GLib, GObject, Gtk
 
-from . import catalog, profiles
+from . import catalog, profiles, youtube_login
 from .player import list_outputs
 from .store import artist_names
 from .cabine import DiscoveryFader, NavRail, Waveform, crate, crate_covers, eta, meta, upcoming_times
@@ -308,11 +308,13 @@ class MainWindow(Adw.ApplicationWindow):
             nav.connect('notify::visible-page', lambda *_: self._update_back())
         menu = Gio.Menu()
         menu.append('Trocar de perfil', 'win.switch-profile')
+        menu.append('Login do YouTube…', 'win.youtube-login')
         menu.append('Atualizar conexão com o YouTube', 'win.update-ytdlp')
         menu.append('Sobre o Maestro', 'win.about')
         header.pack_end(Gtk.MenuButton(icon_name='maestro-menu-symbolic', menu_model=menu, tooltip_text='Menu'))
         for name, func in (('switch-profile', lambda: profiles.launch()), ('about', self._about),
-                           ('update-ytdlp', self._update_ytdlp)):
+                           ('update-ytdlp', self._update_ytdlp),
+                           ('youtube-login', lambda: youtube_login.choose(self, self.session))):
             action = Gio.SimpleAction.new(name, None)
             action.connect('activate', lambda *_a, f=func: f())
             self.add_action(action)

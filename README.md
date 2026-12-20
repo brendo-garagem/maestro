@@ -52,6 +52,15 @@ pip install --target vendor ytmusicapi yt-dlp yt-dlp-ejs
 MAESTRO_VENDOR=$PWD/vendor PYTHONPATH=$PWD python3 -m maestro
 ```
 
+## Quando o YouTube bloqueia
+
+Se aparecer "O YouTube pediu login para tocar", o YouTube passou a exigir a verificação
+anti-robô para esta conexão. Em **Menu › Login do YouTube…** escolha um perfil de navegador em
+que você esteja conectado ao YouTube com uma conta pessoal. O Maestro guarda só qual perfil usar
+(por perfil do Maestro); o yt-dlp lê os cookies direto do navegador a cada pedido. Para o
+Chrome/Chromium é preciso o `python3-secretstorage` (ou `secretstorage` e `jeepney` em
+`~/.local/share/maestro/vendor`).
+
 ## Observação
 
 Tocar o áudio fora do site oficial vai contra os termos de uso do YouTube. Pensado para uso
