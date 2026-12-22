@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maestro: identidade visual</title>
+<meta name="claude:search" content="Manual de identidade visual do Maestro, player de música para Linux com DJ próprio, na direção Cabine. Mostra o símbolo de três faders que formam um M, versões, área de proteção, usos incorretos, cores, tipografia, ícones, movimento, tom de voz e aplicações no app. Fundo preto, texto claro e um acento laranja. Também chamado de brand book ou guia de marca.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--cab:#0F0F10;--pai:#17171A;--pai2:#202024;--tri:#45454B;--tric:#C9C6BE;--pap:#F2F0EB;--mut:#A3A19B;--sin:#FF6A1A;--lin:#2A2A2F}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--cab);color:var(--pap);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+img,svg{max-width:100%}
+a{color:inherit}
+h1,h2,.disp{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:800;text-transform:uppercase;line-height:.95;margin:0;letter-spacing:.01em}
+h2{font-size:clamp(40px,6vw,72px)}
+h3{font-size:19px;font-weight:600;margin:0;line-height:1.25}
+p{margin:0}
+code{font-size:.92em;background:var(--pai2);padding:1px 6px;border-radius:5px}
+.band{padding-block:clamp(44px,6vw,96px);padding-inline:max(5vw,16px);border-top:1px solid var(--lin)}
+.in{max-width:1240px;margin-inline:auto}
+.head{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,64px);align-items:end;margin-bottom:clamp(28px,4vw,48px)}
+.head p{color:var(--mut);font-size:17px;max-width:58ch}
+.num{color:var(--sin)}
+@media(max-width:820px){.head{grid-template-columns:minmax(0,1fr)}}
+
+/* capa */
+.cover{min-height:min(92vh,860px);display:grid;grid-template-rows:auto 1fr auto;padding:max(4vw,16px);gap:24px;border:0}
+.cover .top,.cover .bot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--mut);font-size:15px}
+.cover .mid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:4vw;max-width:1240px;width:100%;margin-inline:auto}
+.cover .mid svg{width:100%;max-height:62vh}
+.cover h1{font-size:clamp(56px,9vw,150px)}
+.cover .sub{font-size:clamp(18px,2vw,22px);color:var(--mut);margin-top:18px;max-width:30ch}
+.cover .sub b{color:var(--pap);font-weight:600}
+@media(max-width:760px){.cover .mid{grid-template-columns:minmax(0,1fr)}.cover .mid svg{max-height:40vh}}
+nav.scroll{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+nav.scroll a{flex:none;padding:10px 14px;border:1px solid var(--lin);border-radius:8px;text-decoration:none;color:var(--mut);font-size:14px}
+nav.scroll a:hover,nav.scroll a:focus-visible{color:var(--pap);border-color:var(--sin);outline:none}
+
+/* conceito */
+.idea{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.idea div{background:var(--pai);border-radius:14px;padding:22px;display:grid;gap:14px;align-content:start}
+.idea svg{height:120px;width:100%}
+.idea p{color:var(--mut);font-size:15px}
+.attrs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:12px}
+.attrs div{border:1px solid var(--lin);border-radius:14px;padding:20px}
+.attrs b{display:block;font-family:"Big Shoulders Display",Impact,sans-serif;font-size:30px;font-weight:800;text-transform:uppercase;line-height:1;margin-bottom:8px}
+.attrs span{color:var(--mut);font-size:15px}
+@media(max-width:900px){.idea{grid-template-columns:minmax(0,1fr)}.attrs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.attrs{grid-template-columns:minmax(0,1fr)}}
+
+/* construção */
+.build{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,4vw,56px);align-items:center}
+.build .plate{background:var(--pai);border-radius:18px;padding:clamp(16px,3vw,36px)}
+.spec{display:grid;gap:0}
+.spec div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;padding:14px 0;border-bottom:1px solid var(--lin)}
+.spec span{color:var(--mut)}
+.spec b{font-weight:600;font-variant-numeric:tabular-nums}
+@media(max-width:820px){.build{grid-template-columns:minmax(0,1fr)}}
+
+/* versões */
+.vers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.vers figure{margin:0;border-radius:14px;overflow:hidden;display:grid;grid-template-rows:auto auto}
+.vers .bx{aspect-ratio:1;display:grid;place-items:center;padding:22%}
+.vers .bx svg{width:100%;height:100%}
+.vers figcaption{background:var(--pai);padding:14px 16px;font-size:14px;color:var(--mut)}
+.vers figcaption b{display:block;color:var(--pap);font-weight:600;font-size:15px}
+.lock{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:12px;margin-top:12px}
+.lock>div{border-radius:14px;display:grid;place-items:center;padding:clamp(28px,5vw,64px) 16px;position:relative}
+.lock .cap{position:absolute;left:16px;bottom:12px;font-size:13px;color:var(--mut)}
+.sig{display:flex;align-items:center;gap:.32em;font-size:clamp(40px,6vw,76px)}
+.sig svg{height:1.02em;width:1.02em;flex:none}
+.sig span{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:800;line-height:.8;letter-spacing:.02em}
+.sigv{display:grid;justify-items:center;gap:.18em;font-size:clamp(36px,4.6vw,56px)}
+.sigv svg{width:1.5em;height:1.5em}
+.sigv span{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:800;line-height:.8;letter-spacing:.04em}
+@media(max-width:900px){.vers{grid-template-columns:repeat(2,minmax(0,1fr))}.lock{grid-template-columns:minmax(0,1fr)}}
+
+/* proteção e mínimos */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.two>div{background:var(--pai);border-radius:14px;padding:clamp(18px,3vw,32px);display:grid;gap:16px;align-content:start}
+.two p{color:var(--mut);font-size:15px}
+.sizes{display:flex;align-items:flex-end;gap:clamp(14px,3vw,32px);flex-wrap:wrap}
+.sizes figure{margin:0;display:grid;justify-items:center;gap:8px;font-size:13px;color:var(--mut)}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+
+/* não faça */
+.dont{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.dont figure{margin:0;background:var(--pai);border-radius:14px;overflow:hidden}
+.dont .bx{aspect-ratio:16/10;display:grid;place-items:center;position:relative}
+.dont .bx svg.m{height:62%;width:auto}
+.dont .bx::after{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent calc(50% - 1.5px),#E5484D calc(50% - 1.5px),#E5484D calc(50% + 1.5px),transparent calc(50% + 1.5px));opacity:.85}
+.dont figcaption{padding:12px 16px;font-size:14px;color:var(--mut)}
+.dont figcaption b{color:var(--pap);font-weight:600}
+@media(max-width:820px){.dont{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.dont{grid-template-columns:minmax(0,1fr)}}
+
+/* cores */
+.sw{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.sw div{border-radius:14px;overflow:hidden;background:var(--pai);display:grid;grid-template-rows:140px auto}
+.sw i{display:block;border-bottom:1px solid #ffffff14}
+.sw p{padding:12px 14px;font-size:13px;color:var(--mut);display:grid;gap:2px}
+.sw p b{color:var(--pap);font-size:16px;font-weight:600}
+.sw p code{background:none;padding:0;color:var(--pap)}
+.ratio{display:flex;height:56px;border-radius:12px;overflow:hidden;margin-top:14px}
+.ratio i{display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:600}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.rules div{border:1px solid var(--lin);border-radius:14px;padding:18px;display:grid;gap:10px;align-content:start}
+.rules p{color:var(--mut);font-size:15px}
+.pair{display:flex;gap:8px;flex-wrap:wrap}
+.pair span{padding:8px 12px;border-radius:8px;font-weight:600;font-size:14px}
+@media(max-width:1000px){.sw{grid-template-columns:repeat(3,minmax(0,1fr))}.rules{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.sw{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* tipografia */
+.type{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.type>div{background:var(--pai);border-radius:14px;padding:clamp(20px,3vw,36px);display:grid;gap:16px;align-content:start}
+.type .big{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:800;font-size:clamp(72px,10vw,132px);line-height:.85;text-transform:uppercase}
+.type .bigi{font-size:clamp(56px,7vw,96px);font-weight:600;line-height:1;letter-spacing:-.02em}
+.type p{color:var(--mut);font-size:15px}
+.scale{display:grid;gap:0;margin-top:12px}
+.scale div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--lin)}
+.scale span{color:var(--mut);font-size:13px}
+@media(max-width:820px){.type{grid-template-columns:minmax(0,1fr)}.scale div{grid-template-columns:minmax(0,1fr)}}
+
+/* ícones */
+.icons{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+.icons figure{margin:0;background:var(--pai);border-radius:12px;padding:18px 8px 12px;display:grid;justify-items:center;gap:10px;font-size:12.5px;color:var(--mut)}
+.icons svg{width:24px;height:24px;fill:var(--pap)}
+.icons figure.on svg{fill:var(--sin)}
+
+/* movimento */
+.motion{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:stretch}
+.motion>div{background:var(--pai);border-radius:14px;padding:clamp(20px,3vw,32px);display:grid;gap:14px;align-content:start}
+.motion p{color:var(--mut);font-size:15px}
+#anim{width:100%;max-width:300px;justify-self:center}
+#anim .k{transition:transform .18s cubic-bezier(.2,.8,.2,1)}
+#anim path.v{transition:d .18s cubic-bezier(.2,.8,.2,1)}
+button.ctl{font:600 15px Inter,sans-serif;background:var(--sin);color:var(--cab);border:0;border-radius:10px;padding:12px 18px;min-height:44px;cursor:pointer;justify-self:start}
+button.ctl:focus-visible{outline:2px solid var(--pap);outline-offset:3px}
+@media(max-width:820px){.motion{grid-template-columns:minmax(0,1fr)}}
+
+/* voz */
+.voice{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.voice>div{border-radius:14px;padding:22px;display:grid;gap:12px;align-content:start}
+.voice .yes{background:var(--pai)}
+.voice .no{border:1px solid var(--lin)}
+.voice h3{display:flex;gap:10px;align-items:center}
+.voice ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.voice li{padding:12px 14px;background:var(--pai2);border-radius:10px;font-size:15px}
+.voice .no li{background:none;border:1px dashed var(--lin);color:var(--mut)}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+@media(max-width:820px){.voice{grid-template-columns:minmax(0,1fr)}}
+
+/* aplicações */
+.apps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.apps>figure{margin:0;border-radius:16px;overflow:hidden;background:var(--pai);display:grid;grid-template-rows:1fr auto}
+.apps figcaption{padding:12px 16px;font-size:14px;color:var(--mut);border-top:1px solid var(--lin)}
+.apps figcaption b{color:var(--pap);font-weight:600}
+.span3{grid-column:span 3}.span2{grid-column:span 2}.span4{grid-column:span 4}.span6{grid-column:span 6}
+@media(max-width:900px){.apps>figure{grid-column:span 6}}
+.stage{padding:clamp(16px,3vw,28px);display:grid;place-items:center;min-height:220px}
+/* dock */
+.dock{display:flex;gap:14px;align-items:center;background:#ffffff10;border-radius:22px;padding:12px 16px}
+.dock i{width:56px;height:56px;border-radius:14px;background:#2b2b30;display:block}
+.dock svg{width:64px;height:64px;filter:drop-shadow(0 6px 12px #0008)}
+/* barra superior */
+.topbar{width:100%;max-width:520px;background:#000;border-radius:10px;padding:8px 14px;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#eee}
+.topbar .tray{display:flex;gap:12px;align-items:center}
+.topbar svg{width:16px;height:16px;fill:#eee}
+.topbar .pill{display:flex;gap:8px;align-items:center;background:#ffffff1a;padding:3px 10px;border-radius:99px}
+/* janela */
+.win{width:100%;max-width:980px;background:var(--cab);border:1px solid var(--lin);border-radius:14px;overflow:hidden;display:grid;grid-template-rows:auto 1fr auto}
+.win .hb{display:flex;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid var(--lin)}
+.win .hb .sig{font-size:22px}
+.win .tabs{display:flex;gap:4px;margin-inline:auto}
+.win .tabs span{padding:5px 12px;border-radius:7px;font-size:13px;color:var(--mut)}
+.win .tabs span.on{background:var(--pai2);color:var(--pap)}
+.win .body{display:grid;grid-template-columns:minmax(0,1fr) 250px}
+.win main{padding:22px;display:grid;gap:18px;align-content:start}
+.hero{background:var(--pai);border-radius:16px;padding:22px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;position:relative;overflow:hidden}
+.hero .disp{font-size:clamp(32px,4vw,48px)}
+.hero p{color:var(--mut);font-size:14px;margin-top:6px}
+.hero .go{background:var(--sin);color:var(--cab);font-weight:700;border-radius:10px;padding:10px 16px;font-size:14px;white-space:nowrap}
+.dj{display:inline-flex;align-items:center;gap:6px;font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:800;font-size:15px;letter-spacing:.06em;background:var(--sin);color:var(--cab);padding:1px 8px 0;border-radius:5px;line-height:1.35}
+.row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.row div{display:grid;gap:6px;font-size:13px}
+.row i{display:block;aspect-ratio:1;border-radius:10px}
+.row small{color:var(--mut);font-size:12px}
+.win aside{border-left:1px solid var(--lin);padding:18px 14px;display:grid;gap:10px;align-content:start;background:#121214}
+.win aside h4{margin:0 0 4px;font-size:13px;color:var(--mut);font-weight:500}
+.q{display:grid;grid-template-columns:38px minmax(0,1fr);gap:10px;align-items:center;font-size:13px}
+.q i{width:38px;height:38px;border-radius:8px;display:block}
+.q small{display:block;color:var(--sin);font-size:11.5px}
+.pb{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:16px;align-items:center;padding:12px 18px;border-top:1px solid var(--lin);background:#121214}
+.pb .now{display:flex;gap:10px;align-items:center;font-size:13px}
+.pb .now i{width:40px;height:40px;border-radius:8px;display:block;background:linear-gradient(135deg,#3a2c22,#1d1d22)}
+.pb .now small{display:block;color:var(--mut)}
+.pb .ctr{display:flex;gap:14px;align-items:center}
+.pb .ctr svg{width:20px;height:20px;fill:var(--pap)}
+.pb .play{width:44px;height:44px;border-radius:12px;background:var(--sin);display:grid;place-items:center}
+.pb .play svg{fill:var(--cab)}
+.pb .prog{display:grid;gap:4px}
+.pb .bar{height:4px;background:#ffffff22;border-radius:9px;overflow:hidden}
+.pb .bar i{display:block;height:100%;width:38%;background:var(--sin)}
+.pb .prog small{color:var(--mut);font-size:11.5px;display:flex;justify-content:space-between;font-variant-numeric:tabular-nums}
+@media(max-width:760px){.win .body{grid-template-columns:minmax(0,1fr)}.win aside{display:none}.row{grid-template-columns:repeat(2,minmax(0,1fr))}.pb{grid-template-columns:minmax(0,1fr) auto}.pb .prog{display:none}.win .tabs{display:none}}
+/* player flutuante */
+.pip{width:220px;background:var(--pai);border:1px solid var(--lin);border-radius:16px;padding:12px;display:grid;gap:10px;box-shadow:0 18px 40px #000a}
+.pip .art{aspect-ratio:1;border-radius:10px;background:linear-gradient(160deg,#4a3324,#18181b 70%);position:relative}
+.pip .art .dj{position:absolute;left:8px;top:8px;font-size:13px}
+.pip b{font-size:14px;font-weight:600}
+.pip small{display:block;color:var(--mut);font-size:12px}
+.pip .why{font-size:12px;color:var(--sin)}
+/* perfis */
+.profiles{display:flex;gap:18px;flex-wrap:wrap;justify-content:center}
+.profiles figure{margin:0;display:grid;justify-items:center;gap:8px;font-size:13px;color:var(--mut)}
+.av{width:72px;height:72px;border-radius:18px;background:var(--pai2);display:grid;place-items:center;position:relative;font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:800;font-size:34px;color:var(--pap)}
+.av::after{content:"";position:absolute;left:50%;width:26px;height:8px;margin-left:-13px;border-radius:3px;background:var(--sin);top:var(--y)}
+
+.files{display:grid;gap:0}
+.files div{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--lin);font-size:15px}
+.files span{color:var(--mut)}
+@media(max-width:700px){.files div{grid-template-columns:minmax(0,1fr);gap:4px}}
+footer{color:var(--mut);font-size:14px}
+@media(prefers-reduced-motion:reduce){#anim .k,#anim path.v{transition:none}}
+
+/* ---------- Interface ---------- */
+.anat{margin:0;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:start}
+.shot{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--lin);background:var(--pai)}
+.shot img{display:block;width:100%;height:auto}
+.pin{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:8px;background:var(--sin);color:var(--cab);display:grid;place-items:center;font:800 16px/1 "Big Shoulders Display",Impact,sans-serif;box-shadow:0 0 0 3px var(--cab)}
+.legend{list-style:none;margin:0;padding:0;display:grid;gap:2px;counter-reset:l}
+.legend li{counter-increment:l;display:grid;grid-template-columns:34px minmax(0,1fr);gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--lin);font-size:15px;color:var(--mut)}
+.legend li::before{content:counter(l);grid-row:span 2;width:26px;height:26px;border-radius:7px;background:var(--pai2);color:var(--sin);display:grid;place-items:center;font:800 15px/1 "Big Shoulders Display",Impact,sans-serif}
+.legend b{color:var(--pap);font-weight:600}
+.subhead{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:clamp(44px,6vw,72px) 0 18px}
+.subhead h3{font:800 clamp(28px,3.4vw,40px)/1 "Big Shoulders Display",Impact,sans-serif;text-transform:uppercase}
+.subhead p{color:var(--mut);font-size:15px;margin:0;max-width:52ch}
+.comps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.comp{background:var(--pai);border-radius:16px;display:grid;grid-template-rows:auto 1fr;overflow:hidden}
+.comp .demo{min-height:210px;display:grid;place-items:center;padding:28px;background:var(--cab);border-bottom:1px solid var(--lin)}
+.comp .txt{padding:20px 22px 8px;display:grid;gap:8px;align-content:start}
+.comp .txt>p{color:var(--mut);font-size:15px;margin:0}
+.comp .spec div{padding:10px 0;font-size:14px}
+.tag{font:700 11px/1 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.tag.on{color:var(--sin)}
+.e{--ease:cubic-bezier(.2,.8,.2,1)}
+/* onda */
+.wv{width:min(100%,460px);display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:12px;align-items:center;font:600 13px/1 Inter,sans-serif;color:var(--mut);font-variant-numeric:tabular-nums}
+.wv .t1{text-align:right}.wv .t1.prev{color:var(--sin)}
+.bars{height:38px;display:flex;align-items:center;gap:2px;cursor:pointer;outline:none;border-radius:4px}
+.bars:focus-visible{box-shadow:0 0 0 2px var(--sin)}
+.bars i{flex:1;min-width:2px;background:var(--tri);border-radius:1px}
+.bars i.p{background:var(--sin)}.bars i.h{background:#8A8884}
+/* fader */
+.fd{width:min(100%,340px);display:grid;gap:10px}
+.fd .ends{display:flex;justify-content:space-between}
+.fd input{-webkit-appearance:none;appearance:none;width:100%;height:20px;background:transparent;margin:0;cursor:pointer}
+.fd input::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--sin) var(--v),var(--tri) var(--v))}
+.fd input::-moz-range-track{height:4px;border-radius:2px;background:var(--tri)}
+.fd input::-moz-range-progress{height:4px;border-radius:2px;background:var(--sin)}
+.fd input::-webkit-slider-thumb{-webkit-appearance:none;width:10px;height:18px;margin-top:-7px;border-radius:3px;background:var(--pap);box-shadow:inset 0 -2px var(--tric);border:0}
+.fd input::-moz-range-thumb{width:10px;height:18px;border-radius:3px;background:var(--pap);box-shadow:inset 0 -2px var(--tric);border:0}
+.fd input:focus-visible{outline:2px solid var(--sin);outline-offset:4px;border-radius:4px}
+.fd .ticks{display:flex;justify-content:space-between;padding:0 4px;margin-top:-6px}.fd .ticks i{width:1px;height:6px;background:var(--tri)}
+.fd .hint{color:var(--mut);font-size:14px}
+.fd .mixbar{display:flex;height:8px;border-radius:2px;overflow:hidden;background:var(--tri)}
+.fd .mixbar i{background:var(--tric);transition:width 180ms var(--ease,ease)}
+.fd .mixbar i+i{background:var(--sin)}
+.fd .count{font-size:13px;color:var(--mut);display:flex;justify-content:space-between}
+/* caixote */
+.cr{width:220px;padding:12px;border-radius:16px;cursor:pointer;transition:background 180ms cubic-bezier(.2,.8,.2,1);outline:none}
+.cr:hover,.cr:focus-visible{background:var(--pai)}
+.cr:focus-visible{box-shadow:0 0 0 2px var(--sin)}
+.cr .stk{position:relative;height:170px}
+.cr .c{position:absolute;bottom:0;width:150px;height:150px;border-radius:10px;box-shadow:0 6px 14px rgba(0,0,0,.45);transition:transform 220ms cubic-bezier(.2,.8,.2,1),opacity 220ms}
+.cr .c1{left:18px;background:linear-gradient(150deg,#d9d4c8,#8f8a80)}
+.cr .c2{left:27px;bottom:9px;background:linear-gradient(150deg,#3a4a52,#1d2428);opacity:.85}
+.cr .c3{left:36px;bottom:18px;background:linear-gradient(150deg,#5a3a2c,#2a1c16);opacity:.6}
+.cr:hover .c1,.cr:focus-visible .c1{transform:translate(-6px,2px) rotate(-3deg)}
+.cr:hover .c2,.cr:focus-visible .c2{transform:translate(10px,-4px) rotate(4deg);opacity:1}
+.cr:hover .c3,.cr:focus-visible .c3{transform:translate(24px,-6px) rotate(9deg);opacity:1}
+.cr .pl{position:absolute;right:16px;bottom:6px;width:40px;height:40px;border-radius:10px;background:var(--sin);display:grid;place-items:center;opacity:0;transform:translateY(8px);transition:opacity 180ms cubic-bezier(.2,.8,.2,1),transform 180ms cubic-bezier(.2,.8,.2,1)}
+.cr .pl svg{width:16px;height:16px;fill:var(--cab)}
+.cr:hover .pl,.cr:focus-visible .pl{opacity:1;transform:none}
+.cr b{display:block;margin-top:10px;font:800 23px/1 "Big Shoulders Display",Impact,sans-serif;text-transform:uppercase}
+.cr small{display:block;color:var(--mut);font-size:13px;margin-top:4px}
+/* faixas */
+.tl{width:min(100%,440px);display:grid}
+.tl button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:24px 40px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 10px;border-radius:10px;cursor:pointer;box-shadow:inset 0 -1px rgba(255,255,255,.05);transition:background 180ms cubic-bezier(.2,.8,.2,1)}
+.tl button:last-child{box-shadow:none}
+.tl button:hover,.tl button:focus-visible{background:var(--pai);box-shadow:none}
+.tl button:focus-visible{outline:2px solid var(--sin);outline-offset:-2px}
+.tl .n{position:relative;text-align:center;color:var(--mut);font-variant-numeric:tabular-nums;font-size:14px}
+.tl .n svg{position:absolute;inset:0;margin:auto;width:12px;height:12px;fill:var(--sin);opacity:0;transition:opacity 120ms}
+.tl .n span{transition:opacity 120ms}
+.tl button:hover .n span,.tl button:focus-visible .n span{opacity:0}
+.tl button:hover .n svg,.tl button:focus-visible .n svg{opacity:1}
+.tl i{width:40px;height:40px;border-radius:6px}
+.tl strong{display:block;font-weight:500;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tl em{display:block;font-style:normal;color:var(--mut);font-size:13px}
+.tl time{color:var(--mut);font-size:13px;font-variant-numeric:tabular-nums}
+/* canais */
+.rl{display:grid;gap:4px;width:84px;padding:12px 0;background:#0B0B0C;border-radius:14px;box-shadow:inset -1px 0 rgba(255,255,255,.06)}
+.rl button{all:unset;margin:0 8px;padding:10px 0 8px;border-radius:12px;display:grid;justify-items:center;gap:4px;color:var(--mut);font:700 11.5px/1.2 Inter,sans-serif;cursor:pointer;box-shadow:inset 3px 0 transparent;transition:color 180ms cubic-bezier(.2,.8,.2,1),background 180ms cubic-bezier(.2,.8,.2,1),box-shadow 180ms cubic-bezier(.2,.8,.2,1)}
+.rl button svg{width:20px;height:20px;fill:currentColor}
+.rl button:hover{color:var(--pap);background:var(--pai)}
+.rl button[aria-pressed=true]{color:var(--pap);background:var(--pai);box-shadow:inset 3px 0 var(--sin)}
+.rl button[aria-pressed=true] svg{fill:var(--sin)}
+.rl button:focus-visible{outline:2px solid var(--sin);outline-offset:-2px}
+/* botões */
+.bt{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center}
+.bt button{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 16px;border-radius:10px;font:700 15px/1 Inter,sans-serif;cursor:pointer;transition:background 180ms cubic-bezier(.2,.8,.2,1),box-shadow 180ms cubic-bezier(.2,.8,.2,1),transform 180ms cubic-bezier(.2,.8,.2,1)}
+.bt button svg{width:16px;height:16px;fill:currentColor}
+.bt .pri{background:var(--sin);color:var(--cab)}.bt .pri:hover{background:#FF7D36}.bt .pri:active{background:#E85A0E;transform:translateY(1px)}
+.bt .gho{color:var(--pap);box-shadow:inset 0 0 0 1px var(--tri)}.bt .gho:hover{box-shadow:inset 0 0 0 1px var(--tric);background:rgba(255,255,255,.04)}.bt .gho:active{transform:translateY(1px)}
+.bt .sq{width:46px;height:46px;padding:0;justify-content:center;border-radius:12px;background:var(--sin);color:var(--cab)}.bt .sq:hover{background:#FF7D36}.bt .sq:active{transform:translateY(1px)}
+.bt button:focus-visible{outline:2px solid var(--pap);outline-offset:3px}
+.screens{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.screens figure{margin:0;border-radius:16px;overflow:hidden;background:var(--pai);border:1px solid var(--lin)}
+.screens img{display:block;width:100%;height:auto}
+.screens figcaption{padding:12px 16px;font-size:14px;color:var(--mut);border-top:1px solid var(--lin)}
+.screens figcaption b{color:var(--pap);font-weight:600}
+@media(max-width:980px){.anat,.comps,.screens{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.cr .c,.cr .pl,.tl .n svg,.tl .n span,.rl button,.bt button,.fd .mixbar i{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="m-esc" viewBox="0 0 24 24"><g stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M12 4V20" stroke="#45454B" stroke-width="2.4"/><path d="M5 4.6V20M19 4.6V20" stroke="#F2F0EB" stroke-width="2.4"/><path d="M5 6L12 14L19 6" stroke="#FF6A1A" stroke-width="2.4"/></g><g fill="#FF6A1A"><rect x="2" y="4.4" width="6" height="3.2" rx="1.1"/><rect x="9" y="12.4" width="6" height="3.2" rx="1.1"/><rect x="16" y="4.4" width="6" height="3.2" rx="1.1"/></g></symbol>
+    <symbol id="m-cla" viewBox="0 0 24 24"><g stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M12 4V20" stroke="#C9C6BE" stroke-width="2.4"/><path d="M5 4.6V20M19 4.6V20" stroke="#0F0F10" stroke-width="2.4"/><path d="M5 6L12 14L19 6" stroke="#FF6A1A" stroke-width="2.4"/></g><g fill="#FF6A1A"><rect x="2" y="4.4" width="6" height="3.2" rx="1.1"/><rect x="9" y="12.4" width="6" height="3.2" rx="1.1"/><rect x="16" y="4.4" width="6" height="3.2" rx="1.1"/></g></symbol>
+    <symbol id="m-mono" viewBox="0 0 24 24"><g stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 4.6V20M19 4.6V20M5 6L12 14L19 6"/></g><g fill="currentColor"><rect x="2" y="4.4" width="6" height="3.2" rx="1.1"/><rect x="9" y="12.4" width="6" height="3.2" rx="1.1"/><rect x="16" y="4.4" width="6" height="3.2" rx="1.1"/></g></symbol>
+    <symbol id="app" viewBox="0 0 128 128"><rect x="8" y="8" width="112" height="112" rx="28" fill="#17171A"/><rect x="8.5" y="8.5" width="111" height="111" rx="27.5" fill="none" stroke="#fff" stroke-opacity=".08"/><use href="#m-esc" x="22" y="22" width="84" height="84"/></symbol>
+    <symbol id="i-play" viewBox="0 0 16 16"><path d="M 5.6230469 2.2519531 A 0.85 0.85 0 0 0 4.75 3.0996094 L 4.75 12.900391 A 0.85 0.85 0 0 0 6.0507812 13.619141 L 13.650391 8.7207031 A 0.85 0.85 0 0 0 13.650391 7.2792969 L 6.0507812 2.3808594 A 0.85 0.85 0 0 0 5.6230469 2.2519531 z "/></symbol>
+    <symbol id="i-pause" viewBox="0 0 16 16"><path d="M 4.9003906 3 A 0.9 0.9 0 0 0 4 3.9003906 L 4 12.099609 A 0.9 0.9 0 0 0 4.9003906 13 L 6.5996094 13 A 0.9 0.9 0 0 0 7.5 12.099609 L 7.5 3.9003906 A 0.9 0.9 0 0 0 6.5996094 3 L 4.9003906 3 z M 9.4003906 3 A 0.9 0.9 0 0 0 8.5 3.9003906 L 8.5 12.099609 A 0.9 0.9 0 0 0 9.4003906 13 L 11.099609 13 A 0.9 0.9 0 0 0 12 12.099609 L 12 3.9003906 A 0.9 0.9 0 0 0 11.099609 3 L 9.4003906 3 z "/></symbol>
+    <symbol id="i-prev" viewBox="0 0 16 16"><path d="M 12.507812 2.9960938 A 0.7 0.7 0 0 0 12.150391 3.1191406 L 5.9492188 7.4199219 A 0.7 0.7 0 0 0 5.9492188 8.5800781 L 12.150391 12.880859 A 0.7 0.7 0 0 0 13.25 12.300781 L 13.25 3.6992188 A 0.7 0.7 0 0 0 12.507812 2.9960938 z M 3 3 A 0.75 0.75 0 0 0 2.25 3.75 L 2.25 12.25 C 2.25 12.66 2.59 13 3 13 L 3.9003906 13 C 4.3103906 13 4.6503906 12.66 4.6503906 12.25 L 4.6503906 3.75 A 0.75 0.75 0 0 0 3.9003906 3 L 3 3 z "/></symbol>
+    <symbol id="i-next" viewBox="0 0 16 16"><path d="M 3.3964844 2.9960938 A 0.7 0.7 0 0 0 2.75 3.6992188 L 2.75 12.300781 A 0.7 0.7 0 0 0 3.8496094 12.880859 L 10.050781 8.5800781 A 0.7 0.7 0 0 0 10.050781 7.4199219 L 3.8496094 3.1191406 A 0.7 0.7 0 0 0 3.3964844 2.9960938 z M 12.099609 3 A 0.75 0.75 0 0 0 11.349609 3.75 L 11.349609 12.25 A 0.75 0.75 0 0 0 12.099609 13 L 13 13 A 0.75 0.75 0 0 0 13.75 12.25 L 13.75 3.75 A 0.75 0.75 0 0 0 13 3 L 12.099609 3 z "/></symbol>
+    <symbol id="i-dj" viewBox="0 0 16 16"><path d="M 3.5 1.5 A 0.75 0.75 0 0 0 2.75 2.25 L 2.75 8.5 L 2.5 8.5 A 1 1 0 0 0 1.5 9.5 L 1.5 10.5 A 1 1 0 0 0 2.5 11.5 L 2.75 11.5 L 2.75 13.75 A 0.75 0.75 0 0 0 3.5 14.5 A 0.75 0.75 0 0 0 4.25 13.75 L 4.25 11.5 L 4.5 11.5 A 1 1 0 0 0 5.5 10.5 L 5.5 9.5 A 1 1 0 0 0 4.5 8.5 L 4.25 8.5 L 4.25 2.25 A 0.75 0.75 0 0 0 3.5 1.5 z M 8 1.5 A 0.75 0.75 0 0 0 7.25 2.25 L 7.25 3.5 L 7 3.5 A 1 1 0 0 0 6 4.5 L 6 5.5 A 1 1 0 0 0 7 6.5 L 7.25 6.5 L 7.25 13.75 A 0.75 0.75 0 0 0 8 14.5 A 0.75 0.75 0 0 0 8.75 13.75 L 8.75 6.5 L 9 6.5 A 1 1 0 0 0 10 5.5 L 10 4.5 A 1 1 0 0 0 9 3.5 L 8.75 3.5 L 8.75 2.25 A 0.75 0.75 0 0 0 8 1.5 z M 12.5 1.5 A 0.75 0.75 0 0 0 11.75 2.25 L 11.75 7 L 11.5 7 A 1 1 0 0 0 10.5 8 L 10.5 9 A 1 1 0 0 0 11.5 10 L 11.75 10 L 11.75 13.75 A 0.75 0.75 0 0 0 12.5 14.5 A 0.75 0.75 0 0 0 13.25 13.75 L 13.25 10 L 13.5 10 A 1 1 0 0 0 14.5 9 L 14.5 8 A 1 1 0 0 0 13.5 7 L 13.25 7 L 13.25 2.25 A 0.75 0.75 0 0 0 12.5 1.5 z "/></symbol>
+    <symbol id="i-heart-filled" viewBox="0 0 16 16"><path d="M 5.5332031 3.7011719 A 2.9 2.9 0 0 0 2.75 6.6503906 C 2.75 10.150391 8 13.25 8 13.25 C 8 13.25 13.25 10.150391 13.25 6.6503906 A 2.9 2.9 0 0 0 8 4.9003906 A 2.9 2.9 0 0 0 5.5332031 3.7011719 z "/></symbol>
+    <symbol id="i-heart" viewBox="0 0 16 16"><path d="M 5.5800781 2.9492188 C 5.2092486 2.9571692 4.8424056 3.0212815 4.4960938 3.1367188 C 3.1126622 3.5978625 1.9742096 4.920104 2.0019531 6.6582031 C 2.0058731 8.7794446 3.4885038 10.540663 4.8652344 11.8125 C 6.2437865 13.08602 7.6191406 13.896484 7.6191406 13.896484 A 0.750075 0.750075 0 0 0 8.3808594 13.896484 C 8.3808594 13.896484 9.7562131 13.08602 11.134766 11.8125 C 12.511496 10.540663 13.994124 8.7794446 13.998047 6.6582031 C 14.02579 4.920104 12.887338 3.5978626 11.503906 3.1367188 C 10.337889 2.7480462 9.0204905 3.1130509 8 4.0292969 C 7.5856889 3.6573083 7.1866563 3.2409059 6.6894531 3.0957031 C 6.3257236 2.9894799 5.9509076 2.9412683 5.5800781 2.9492188 z M 5.6113281 4.4375 C 5.8277466 4.4283665 6.0435624 4.4523468 6.2539062 4.5117188 C 6.6745941 4.6304627 7.0711384 4.8950576 7.3925781 5.3398438 A 0.750075 0.750075 0 0 0 8.6074219 5.3398438 C 9.2503013 4.4502713 10.194696 4.2797425 11.03125 4.5585938 C 11.867804 4.8374451 12.51944 5.5393332 12.5 6.6367188 A 0.750075 0.750075 0 0 0 12.5 6.6503906 C 12.5 8.0253906 11.361682 9.5594565 10.115234 10.710938 C 9.059042 11.686657 8.2988124 12.129274 8 12.314453 C 7.7011876 12.129274 6.9409584 11.686657 5.8847656 10.710938 C 4.6383177 9.5594565 3.5 8.0253906 3.5 6.6503906 A 0.750075 0.750075 0 0 0 3.5 6.6367188 C 3.4805601 5.5393333 4.132196 4.8374451 4.96875 4.5585938 C 5.1778885 4.488881 5.3949097 4.4466335 5.6113281 4.4375 z "/></symbol>
+    <symbol id="i-queue" viewBox="0 0 16 16"><path d="M 2.5 3.25 A 0.75 0.75 0 0 0 1.75 4 A 0.75 0.75 0 0 0 2.5 4.75 L 10.5 4.75 A 0.75 0.75 0 0 0 11.25 4 A 0.75 0.75 0 0 0 10.5 3.25 L 2.5 3.25 z M 2.5 7.25 A 0.75 0.75 0 0 0 1.75 8 A 0.75 0.75 0 0 0 2.5 8.75 L 8.5 8.75 A 0.75 0.75 0 0 0 9.25 8 A 0.75 0.75 0 0 0 8.5 7.25 L 2.5 7.25 z M 11.175781 8.9804688 C 10.838281 8.9617187 10.5 9.2246094 10.5 9.5996094 L 10.5 13.900391 C 10.5 14.400391 11.1 14.700391 11.5 14.400391 L 14.599609 12.25 A 0.6 0.6 0 0 0 14.599609 11.25 L 11.5 9.0996094 C 11.4 9.0246094 11.288281 8.9867187 11.175781 8.9804688 z M 2.5 11.25 A 0.75 0.75 0 0 0 1.75 12 A 0.75 0.75 0 0 0 2.5 12.75 L 6.5 12.75 A 0.75 0.75 0 0 0 7.25 12 A 0.75 0.75 0 0 0 6.5 11.25 L 2.5 11.25 z "/></symbol>
+    <symbol id="i-home" viewBox="0 0 16 16"><path d="M 7.9511719 2.1503906 A 0.750075 0.750075 0 0 0 7.5117188 2.3300781 L 2.2617188 6.8300781 A 0.750075 0.750075 0 0 0 2 7.4003906 L 2 13 C 2 13.819544 2.6804564 14.5 3.5 14.5 L 6.5 14.5 A 0.750075 0.750075 0 0 0 7.25 13.75 L 7.25 11 L 8.75 11 L 8.75 13.75 A 0.750075 0.750075 0 0 0 9.5 14.5 L 12.5 14.5 C 13.319544 14.5 14 13.819544 14 13 L 14 7.4003906 A 0.750075 0.750075 0 0 0 13.738281 6.8300781 L 8.4882812 2.3300781 A 0.750075 0.750075 0 0 0 7.9511719 2.1503906 z M 8 3.8886719 L 12.5 7.7441406 L 12.5 13 L 10.25 13 L 10.25 10.25 A 0.750075 0.750075 0 0 0 9.5 9.5 L 6.5 9.5 A 0.750075 0.750075 0 0 0 5.75 10.25 L 5.75 13 L 3.5 13 L 3.5 7.7441406 L 8 3.8886719 z "/></symbol>
+    <symbol id="i-search" viewBox="0 0 16 16"><path d="M 7 2 C 5.7708334 2 4.5315896 2.4061656 3.5800781 3.2519531 C 2.6285667 4.0977407 2 5.3958339 2 7 C 2 8.6041661 2.6285667 9.9022592 3.5800781 10.748047 C 4.5315896 11.593834 5.7708334 12 7 12 C 8.0526096 12 9.0785756 11.636266 9.9589844 11.019531 L 12.96875 14.03125 A 0.75 0.75 0 0 0 14.03125 14.03125 A 0.75 0.75 0 0 0 14.03125 12.96875 L 11.001953 9.9414062 C 11.574982 9.1459569 12 8.1971315 12 7 C 12 5.3958339 11.371433 4.0977407 10.419922 3.2519531 C 9.4684103 2.4061656 8.2291666 2 7 2 z M 7 3.5 C 7.8958334 3.5 8.7815896 3.8021684 9.4238281 4.3730469 C 10.066067 4.9439254 10.5 5.770834 10.5 7 C 10.5 8.229166 10.066067 9.0560746 9.4238281 9.6269531 C 8.7815896 10.197832 7.8958334 10.5 7 10.5 C 6.1041666 10.5 5.2184104 10.197832 4.5761719 9.6269531 C 3.9339333 9.0560746 3.5 8.229166 3.5 7 C 3.5 5.770834 3.9339333 4.9439254 4.5761719 4.3730469 C 5.2184104 3.8021684 6.1041666 3.5 7 3.5 z "/></symbol>
+    <symbol id="i-library" viewBox="0 0 16 16"><path d="M 3 2.25 A 0.75 0.75 0 0 0 2.25 3 L 2.25 13 A 0.75 0.75 0 0 0 3 13.75 A 0.75 0.75 0 0 0 3.75 13 L 3.75 3 A 0.75 0.75 0 0 0 3 2.25 z M 6 2.25 A 0.75 0.75 0 0 0 5.25 3 L 5.25 13 A 0.75 0.75 0 0 0 6 13.75 A 0.75 0.75 0 0 0 6.75 13 L 6.75 3 A 0.75 0.75 0 0 0 6 2.25 z M 9.2246094 2.8496094 A 0.75 0.75 0 0 0 8.9355469 2.8984375 A 0.75 0.75 0 0 0 8.4980469 3.8652344 L 11.898438 12.865234 A 0.75 0.75 0 0 0 12.865234 13.300781 A 0.75 0.75 0 0 0 13.300781 12.333984 L 9.9023438 3.3339844 A 0.75 0.75 0 0 0 9.2246094 2.8496094 z "/></symbol>
+    <symbol id="i-history" viewBox="0 0 16 16"><path d="M 2.5996094 1.75 A 0.75 0.75 0 0 0 1.8496094 2.5 L 1.8496094 5.25 A 0.750075 0.750075 0 0 0 2.5996094 6 L 5.3496094 6 A 0.75 0.75 0 0 0 6.0996094 5.25 A 0.75 0.75 0 0 0 5.3496094 4.5 L 5.2734375 4.5 C 6.9848888 3.1303192 8.9915965 3.2482918 10.509766 4.2695312 C 12.157679 5.3780474 13.123527 7.4035346 12.152344 9.734375 C 11.18116 12.065215 9.0627117 12.805579 7.1152344 12.416016 C 5.1677571 12.026452 3.4977927 10.528822 3.5 8 A 0.75 0.75 0 0 0 2.75 7.25 A 0.75 0.75 0 0 0 2 8 C 1.99719 11.215906 4.2709018 13.376748 6.8203125 13.886719 C 9.3697232 14.39669 12.301438 13.278112 13.537109 10.3125 C 14.772781 7.3468875 13.504913 4.476531 11.347656 3.0253906 C 9.1903996 1.5742503 6.0529915 1.4815991 3.7714844 3.7480469 A 0.75 0.75 0 0 0 3.7695312 4.5 L 3.3496094 4.5 L 3.3496094 2.5 A 0.75 0.75 0 0 0 2.5996094 1.75 z M 8 4.5 A 0.75 0.75 0 0 0 7.25 5.25 L 7.25 8 A 0.750075 0.750075 0 0 0 7.5507812 8.5996094 L 9.5507812 10.099609 A 0.75 0.75 0 0 0 10.599609 9.9492188 A 0.75 0.75 0 0 0 10.449219 8.9003906 L 8.75 7.625 L 8.75 5.25 A 0.75 0.75 0 0 0 8 4.5 z "/></symbol>
+    <symbol id="i-profile" viewBox="0 0 16 16"><path d="M 8 1.75 C 7.1458334 1.75 6.2815896 2.0311654 5.6113281 2.6269531 C 4.9410667 3.2227408 4.5 4.1458336 4.5 5.25 C 4.5 6.3541664 4.9410667 7.2772592 5.6113281 7.8730469 C 6.2815896 8.4688346 7.1458334 8.75 8 8.75 C 8.8541666 8.75 9.7184103 8.4688346 10.388672 7.8730469 C 11.058933 7.2772592 11.5 6.3541664 11.5 5.25 C 11.5 4.1458336 11.058933 3.2227408 10.388672 2.6269531 C 9.7184103 2.0311654 8.8541666 1.75 8 1.75 z M 8 3.25 C 8.5208334 3.25 9.0315896 3.4271683 9.3925781 3.7480469 C 9.7535667 4.0689255 10 4.5208338 10 5.25 C 10 5.9791662 9.7535667 6.4310745 9.3925781 6.7519531 C 9.0315896 7.0728317 8.5208334 7.25 8 7.25 C 7.4791666 7.25 6.9684104 7.0728317 6.6074219 6.7519531 C 6.2464333 6.4310745 6 5.9791662 6 5.25 C 6 4.5208338 6.2464333 4.0689255 6.6074219 3.7480469 C 6.9684104 3.4271683 7.4791666 3.25 8 3.25 z M 8 9 C 5.1656863 9 2.7118969 10.671453 2.0234375 13.310547 A 0.75 0.75 0 0 0 2.5605469 14.226562 A 0.75 0.75 0 0 0 3.4765625 13.689453 C 3.9881031 11.728547 5.7343137 10.5 8 10.5 C 10.265686 10.5 12.011897 11.728547 12.523438 13.689453 A 0.75 0.75 0 0 0 13.439453 14.226562 A 0.75 0.75 0 0 0 13.976562 13.310547 C 13.288103 10.671453 10.834314 9 8 9 z "/></symbol>
+    <symbol id="i-output" viewBox="0 0 16 16"><path d="M 8.0195312 2.6503906 A 0.750075 0.750075 0 0 0 7.53125 2.8144531 L 4.4863281 5.25 L 2.5 5.25 A 0.750075 0.750075 0 0 0 1.75 6 L 1.75 10 A 0.750075 0.750075 0 0 0 2.5 10.75 L 4.4863281 10.75 L 7.53125 13.185547 A 0.750075 0.750075 0 0 0 8.75 12.599609 L 8.75 3.4003906 A 0.750075 0.750075 0 0 0 8.3242188 2.7246094 A 0.750075 0.750075 0 0 0 8.0195312 2.6503906 z M 7.25 4.9609375 L 7.25 11.039062 L 5.21875 9.4140625 A 0.750075 0.750075 0 0 0 4.75 9.25 L 3.25 9.25 L 3.25 6.75 L 4.75 6.75 A 0.750075 0.750075 0 0 0 5.21875 6.5859375 L 7.25 4.9609375 z M 12.5 5.25 A 0.75 0.75 0 0 0 11.96875 5.46875 A 0.75 0.75 0 0 0 11.96875 6.53125 L 12.6875 7.25 L 10.25 7.25 A 0.75 0.75 0 0 0 9.5 8 A 0.75 0.75 0 0 0 10.25 8.75 L 12.6875 8.75 L 11.96875 9.46875 A 0.75 0.75 0 0 0 11.96875 10.53125 A 0.75 0.75 0 0 0 13.03125 10.53125 L 15.03125 8.53125 A 0.750075 0.750075 0 0 0 15.03125 7.46875 L 13.03125 5.46875 A 0.75 0.75 0 0 0 12.5 5.25 z "/></symbol>
+    <symbol id="i-pip" viewBox="0 0 16 16"><path d="M 3.5 2 C 2.1281716 2 1 3.1281716 1 4.5 L 1 11.5 C 1 12.871828 2.1281716 14 3.5 14 L 12.5 14 C 13.871828 14 15 12.871828 15 11.5 L 15 4.5 C 15 3.1281716 13.871828 2 12.5 2 L 3.5 2 z M 3.5 3.5 L 12.5 3.5 C 13.061168 3.5 13.5 3.9388318 13.5 4.5 L 13.5 9 A 1 1 0 0 0 12.5 8 L 9 8 A 1 1 0 0 0 8 9 L 8 10.5 A 1 1 0 0 0 9 11.5 L 12.5 11.5 A 1 1 0 0 0 13.5 10.5 L 13.5 11.5 C 13.5 12.061168 13.061168 12.5 12.5 12.5 L 3.5 12.5 C 2.9388318 12.5 2.5 12.061168 2.5 11.5 L 2.5 4.5 C 2.5 3.9388318 2.9388318 3.5 3.5 3.5 z "/></symbol>
+    <symbol id="i-volume" viewBox="0 0 16 16"><path d="M 14.007812 2 A 0.75 0.75 0 0 0 13.474609 2.2148438 A 0.75 0.75 0 0 0 13.464844 3.2753906 C 16.043398 5.906042 16.043398 10.093958 13.464844 12.724609 A 0.75 0.75 0 0 0 13.474609 13.785156 A 0.75 0.75 0 0 0 14.535156 13.775391 C 17.673745 10.573389 17.673745 5.4266107 14.535156 2.2246094 A 0.75 0.75 0 0 0 14.007812 2 z M 8.0195312 2.6503906 A 0.750075 0.750075 0 0 0 7.53125 2.8144531 L 4.4863281 5.25 L 2.5 5.25 A 0.750075 0.750075 0 0 0 1.75 6 L 1.75 10 A 0.750075 0.750075 0 0 0 2.5 10.75 L 4.4863281 10.75 L 7.53125 13.185547 A 0.750075 0.750075 0 0 0 8.75 12.599609 L 8.75 3.4003906 A 0.750075 0.750075 0 0 0 8.3242188 2.7246094 A 0.750075 0.750075 0 0 0 8.0195312 2.6503906 z M 12.257812 3.75 A 0.75 0.75 0 0 0 11.724609 3.9648438 A 0.75 0.75 0 0 0 11.714844 5.0253906 C 13.340541 6.6839332 13.340541 9.3160672 11.714844 10.974609 A 0.75 0.75 0 0 0 11.724609 12.035156 A 0.75 0.75 0 0 0 12.785156 12.025391 C 14.970888 9.7954977 14.970888 6.2045019 12.785156 3.9746094 A 0.75 0.75 0 0 0 12.257812 3.75 z M 7.25 4.9609375 L 7.25 11.039062 L 5.21875 9.4140625 A 0.750075 0.750075 0 0 0 4.75 9.25 L 3.25 9.25 L 3.25 6.75 L 4.75 6.75 A 0.750075 0.750075 0 0 0 5.21875 6.5859375 L 7.25 4.9609375 z M 10.507812 5.5 A 0.75 0.75 0 0 0 9.9746094 5.7148438 A 0.75 0.75 0 0 0 9.9648438 6.7753906 C 10.637683 7.4618244 10.637683 8.5381756 9.9648438 9.2246094 A 0.75 0.75 0 0 0 9.9746094 10.285156 A 0.75 0.75 0 0 0 11.035156 10.275391 C 12.268031 9.0176065 12.268031 6.9823931 11.035156 5.7246094 A 0.75 0.75 0 0 0 10.507812 5.5 z "/></symbol>
+    <symbol id="m-mono-f" viewBox="0 0 24 24"><path d="M 5,3.4003906 A 1.2,1.2 0 0 0 3.8007813,4.5996094 V 20 A 1.2,1.2 0 0 0 5,21.199219 1.2,1.2 0 0 0 6.1992187,20 V 4.5996094 A 1.2,1.2 0 0 0 5,3.4003906 Z m 14,0 A 1.2,1.2 0 0 0 17.800781,4.5996094 V 20 A 1.2,1.2 0 0 0 19,21.199219 1.2,1.2 0 0 0 20.199219,20 V 4.5996094 A 1.2,1.2 0 0 0 19,3.4003906 Z"/><path d="M 5.0800781,4.8027344 A 1.2,1.2 0 0 0 4.2089844,5.0976562 1.2,1.2 0 0 0 4.0976562,6.7910156 l 6.9999998,8.0000004 a 1.20012,1.20012 0 0 0 1.804688,0 l 7,-8.0000004 A 1.2,1.2 0 0 0 19.791016,5.0976562 1.2,1.2 0 0 0 18.097656,5.2089844 L 12,12.177734 5.9023437,5.2089844 a 1.2,1.2 0 0 0 -0.8222656,-0.40625 z"/><path d="M3.1 4.4H6.9A1.1 1.1 0 0 1 8 5.5V6.5A1.1 1.1 0 0 1 6.9 7.6H3.1A1.1 1.1 0 0 1 2 6.5V5.5A1.1 1.1 0 0 1 3.1 4.4Z"/><path d="M10.1 12.4H13.9A1.1 1.1 0 0 1 15 13.5V14.5A1.1 1.1 0 0 1 13.9 15.6H10.1A1.1 1.1 0 0 1 9 14.5V13.5A1.1 1.1 0 0 1 10.1 12.4Z"/><path d="M17.1 4.4H20.9A1.1 1.1 0 0 1 22 5.5V6.5A1.1 1.1 0 0 1 20.9 7.6H17.1A1.1 1.1 0 0 1 16 6.5V5.5A1.1 1.1 0 0 1 17.1 4.4Z"/></symbol>
+  </defs>
+</svg>
+
+<header class="band cover">
+  <div class="top"><span>Manual de identidade visual</span><span>Versão 1 · dezembro de 2026</span></div>
+  <div class="mid">
+    <svg viewBox="0 0 24 24" role="img" aria-label="Símbolo do Maestro: três faders cujos botões desenham um M"><use href="#m-esc"/></svg>
+    <div>
+      <h1>Maestro</h1>
+      <p class="sub"><b>Direção Cabine.</b> O DJ é seu. A mesa também.</p>
+    </div>
+  </div>
+  <nav class="scroll" aria-label="Seções">
+    <a href="#ideia">Ideia</a><a href="#simbolo">Símbolo</a><a href="#versoes">Versões</a><a href="#protecao">Proteção</a><a href="#nao">Não faça</a><a href="#cores">Cores</a><a href="#tipo">Tipografia</a><a href="#icones">Ícones</a><a href="#movimento">Movimento</a><a href="#interface">Interface</a><a href="#voz">Voz</a><a href="#aplicacoes">Aplicações</a><a href="#arquivos">Arquivos</a>
+  </nav>
+</header>
+
+<section class="band" id="ideia">
+  <div class="in">
+    <div class="head"><h2>A ideia</h2><p>O Maestro não sorteia músicas: o DJ dele escolhe a próxima faixa a partir da que está tocando e do gosto de cada perfil, e replaneja a cada faixa. A marca mostra isso como uma mesa de som, em que cada escolha é um fader que se move.</p></div>
+    <div class="idea">
+      <div>
+        <svg viewBox="0 0 120 70" aria-hidden="true"><g stroke="#45454B" stroke-width="5" stroke-linecap="round"><path d="M30 8V62M60 8V62M90 8V62"/></g><g fill="#FF6A1A"><rect x="20" y="40" width="20" height="10" rx="3"/><rect x="50" y="18" width="20" height="10" rx="3"/><rect x="80" y="30" width="20" height="10" rx="3"/></g></svg>
+        <h3>Uma mesa de som</h3><p>Três faders, como os de uma mesa de DJ. Cada botão é uma decisão: mais energia, mais parecida, mais nova.</p>
+      </div>
+      <div>
+        <svg viewBox="0 0 120 70" aria-hidden="true"><g stroke="#45454B" stroke-width="5" stroke-linecap="round"><path d="M30 8V62M60 8V62M90 8V62"/></g><path d="M30 14L60 46L90 14" fill="none" stroke="#FF6A1A" stroke-width="3" stroke-dasharray="3 5"/><g fill="#FF6A1A"><rect x="20" y="9" width="20" height="10" rx="3"/><rect x="50" y="41" width="20" height="10" rx="3"/><rect x="80" y="9" width="20" height="10" rx="3"/></g></svg>
+        <h3>Os botões desenham o M</h3><p>Em alto, baixo e alto, os botões formam o desenho do M. A mesa fica "afinada" no nome do app.</p>
+      </div>
+      <div>
+        <svg viewBox="0 0 120 70" aria-hidden="true"><g transform="translate(30 0) scale(2.6)"><use href="#m-esc" width="24" height="24" y="1.5"/></g></svg>
+        <h3>O símbolo</h3><p>Os trilhos de fora viram as hastes, a linha laranja liga os botões e o trilho do meio fica como sombra. Ele se lê como M do ícone de 16 px ao cartaz.</p>
+      </div>
+    </div>
+    <div class="attrs">
+      <div><b>Rege</b><span>Escolhe com motivo e mostra o motivo.</span></div>
+      <div><b>Lê a sala</b><span>Pulou cedo? O rumo muda na hora.</span></div>
+      <div><b>É seu</b><span>Cada perfil tem a sua cabine: gosto, histórico e saída de som.</span></div>
+      <div><b>Leve</b><span>Sem anúncio, sem enfeite, nativo do GNOME.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="simbolo">
+  <div class="in">
+    <div class="head"><h2>Construção</h2><p>Desenhado numa grade de 24 unidades, a mesma dos ícones do GNOME. Todas as medidas estão em unidades da grade, e o <code>tools/make-logo.py</code> gera o símbolo a partir delas.</p></div>
+    <div class="build">
+      <div class="plate">
+        <svg viewBox="-3 -2 34 27" role="img" aria-label="Símbolo sobre a grade de construção, com medidas">
+          <g stroke="#2A2A2F" stroke-width=".06"><path id="grid" d=""/></g>
+          <g stroke="#FF6A1A" stroke-width=".07" stroke-dasharray=".3 .3" opacity=".7"><path d="M0 6H24M0 14H24"/></g>
+          <use href="#m-esc" width="24" height="24"/>
+          <g font-family="Inter,sans-serif" font-size="1" fill="#A3A19B">
+            <text x="24.6" y="6.35">tempo forte · 6</text>
+            <text x="24.6" y="14.35">vale · 14</text>
+            <text x="24.6" y="20.35">base · 20</text>
+            <text x="3.6" y="23.3">5</text><text x="11.6" y="23.3">12</text><text x="18.6" y="23.3">19</text>
+          </g>
+          <g stroke="#A3A19B" stroke-width=".06"><path d="M24 20H24.4"/></g>
+        </svg>
+      </div>
+      <div class="spec">
+        <div><span>Grade</span><b>24 × 24</b></div>
+        <div><span>Espessura dos traços</span><b>2,4 (1/10 da grade)</b></div>
+        <div><span>Trilhos (eixos)</span><b>x = 5 · 12 · 19</b></div>
+        <div><span>Botão</span><b>6 × 3,2, raio 1,1</b></div>
+        <div><span>Altura dos botões</span><b>6 · 14 · 6</b></div>
+        <div><span>Pontas e junções</span><b>Arredondadas</b></div>
+        <div><span>Trilho do meio</span><b>Trilho #45454B (sombra)</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="versoes">
+  <div class="in">
+    <div class="head"><h2>Versões</h2><p>A versão escura é a principal, porque o Maestro é um app noturno. A versão clara vale para fundos de papel. A monocromática serve para gravação, carimbo e os ícones simbólicos do GNOME, que o sistema recolore.</p></div>
+    <div class="vers">
+      <figure><div class="bx" style="background:#0F0F10"><svg><use href="#m-esc"/></svg></div><figcaption><b>Principal</b>Sobre Cabine ou Painel</figcaption></figure>
+      <figure><div class="bx" style="background:#F2F0EB"><svg><use href="#m-cla"/></svg></div><figcaption><b>Clara</b>Sobre Papel ou branco</figcaption></figure>
+      <figure><div class="bx" style="background:#FF6A1A;color:#0F0F10"><svg><use href="#m-mono"/></svg></div><figcaption><b>Mono</b>Cabine sobre Sinal, ou uma cor só</figcaption></figure>
+      <figure><div class="bx" style="background:#202024;padding:14%"><svg><use href="#app"/></svg></div><figcaption><b>Ícone do app</b>Placa Painel com o símbolo</figcaption></figure>
+    </div>
+    <div class="lock">
+      <div style="background:#17171A"><div class="sig"><svg><use href="#m-esc"/></svg><span>MAESTRO</span></div><span class="cap">Assinatura horizontal: símbolo da altura das maiúsculas, espaço de 1/3 do símbolo</span></div>
+      <div style="background:#F2F0EB;color:#0F0F10"><div class="sigv"><svg><use href="#m-cla"/></svg><span>MAESTRO</span></div><span class="cap" style="color:#5d5b56">Assinatura vertical</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="protecao">
+  <div class="in">
+    <div class="head"><h2>Proteção e tamanhos</h2><p>O símbolo precisa de ar para continuar parecendo uma mesa, e não um sinal de "M" qualquer.</p></div>
+    <div class="two">
+      <div>
+        <svg viewBox="-8 -8 40 40" role="img" aria-label="Área de proteção igual à largura de um botão em volta do símbolo">
+          <rect x="-6" y="-6" width="36" height="36" fill="none" stroke="#FF6A1A" stroke-width=".15" stroke-dasharray=".6 .5"/>
+          <rect x="0" y="0" width="24" height="24" fill="none" stroke="#45454B" stroke-width=".1"/>
+          <use href="#m-esc" width="24" height="24"/>
+          <g fill="#FF6A1A" opacity=".35"><rect x="-6" y="9" width="6" height="3.2" rx="1.1"/><rect x="24" y="9" width="6" height="3.2" rx="1.1"/><rect x="9" y="-6" width="6" height="3.2" rx="1.1"/></g>
+        </svg>
+        <h3>Área de proteção = largura de um botão</h3>
+        <p>Nenhum texto, borda ou outra imagem entra a menos de 6 unidades da grade (um quarto do símbolo) em volta dele.</p>
+      </div>
+      <div>
+        <div class="sizes">
+          <figure><svg width="16" height="16" style="color:#F2F0EB"><use href="#m-mono"/></svg>16 px</figure>
+          <figure><svg width="24" height="24"><use href="#m-esc"/></svg>24 px</figure>
+          <figure><svg width="48" height="48"><use href="#app"/></svg>48 px</figure>
+          <figure><svg width="96" height="96"><use href="#app"/></svg>96 px</figure>
+        </div>
+        <h3>Tamanhos mínimos</h3>
+        <p>O monocromático (simbólico) vai até 16 px. O colorido, até 16 px de altura no topo do app; abaixo disso, use o monocromático. A assinatura com o nome não deve ter menos de 96 px de largura.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="nao">
+  <div class="in">
+    <div class="head"><h2>Não faça</h2><p>O que tira a marca do lugar, e quase tudo aqui é o que a categoria já faz.</p></div>
+    <div class="dont" id="dont"></div>
+  </div>
+</section>
+
+<section class="band" id="cores">
+  <div class="in">
+    <div class="head"><h2>Cores</h2><p>Preto de cabine, papel e um único laranja de sinal. O laranja marca o que está ativo ou o que dá para fazer agora, nunca a decoração.</p></div>
+    <div class="sw" id="sw"></div>
+    <div class="ratio" aria-label="Proporção das cores numa tela típica">
+      <i style="flex:62;background:#0F0F10;color:#A3A19B;border:1px solid #2A2A2F;border-radius:12px 0 0 12px">Cabine 62%</i>
+      <i style="flex:20;background:#17171A;color:#A3A19B">Painel 20%</i>
+      <i style="flex:8;background:#45454B;color:#F2F0EB">8%</i>
+      <i style="flex:7;background:#F2F0EB;color:#0F0F10">7%</i>
+      <i style="flex:3;background:#FF6A1A;color:#0F0F10"></i>
+    </div>
+    <p style="color:#A3A19B;font-size:14px;margin-top:8px">Proporção aproximada numa tela do app. O Sinal fica em torno de 3%.</p>
+    <div class="rules">
+      <div><h3>Texto sobre laranja é preto</h3><div class="pair"><span style="background:#FF6A1A;color:#0F0F10">Tocar · 6,6:1</span><span style="background:#FF6A1A;color:#fff;text-decoration:line-through">Tocar · 2,9:1</span></div><p>Branco sobre o Sinal não passa no contraste mínimo de leitura (4,5:1). Ícones e rótulos em botões laranja usam sempre Cabine.</p></div>
+      <div><h3>Laranja é estado, não enfeite</h3><div class="pair"><span style="background:#202024;color:#FF6A1A">Tocando agora</span><span style="background:#202024;color:#F2F0EB">Na fila</span></div><p>Use o Sinal para tocar, para a faixa atual, para o selo do DJ e para o motivo da escolha. Fundos, títulos e capas não são laranja.</p></div>
+      <div><h3>Sem gradiente, sem brilho</h3><div class="pair"><span style="background:#17171A;color:#F2F0EB;border:1px solid #2A2A2F">Cores chapadas</span></div><p>A profundidade vem da diferença entre Cabine, Painel e Painel 2. O único "brilho" da marca é a capa do álbum.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="tipo">
+  <div class="in">
+    <div class="head"><h2>Tipografia</h2><p>Duas famílias livres (licença OFL), as duas no Google Fonts. Uma é condensada, de painel de equipamento, para a voz alta. A outra é de interface, para todo o resto, e combina com a Adwaita Sans do GNOME, que nasceu da Inter.</p></div>
+    <div class="type">
+      <div><span class="big">Aa 0–9</span><h3>Big Shoulders Display · ExtraBold 800</h3><p>Nome, títulos, números grandes e o selo DJ. Sempre em maiúsculas, com espaçamento de +1% a +4%. Nunca em texto corrido ou abaixo de 18 px.</p></div>
+      <div><span class="bigi">Aa 0–9</span><h3>Inter · 400, 500, 600, 700</h3><p>Interface, textos e legendas. Use algarismos tabulares em tempos e durações (<code>font-variant-numeric: tabular-nums</code>). No app, a fonte é a do sistema.</p></div>
+    </div>
+    <div class="scale">
+      <div><span>Display · BSD 800 · 96/0,85</span><p class="disp" style="font-size:clamp(48px,7vw,96px)">Boa noite</p></div>
+      <div><span>Título · BSD 800 · 40/0,95</span><p class="disp" style="font-size:40px">Para hoje</p></div>
+      <div><span>Seção · Inter 600 · 20/1,25</span><p style="font-size:20px;font-weight:600">Seu DJ escolheu</p></div>
+      <div><span>Texto · Inter 400 · 15/1,5</span><p style="font-size:15px">O DJ segue a música atual e o seu gosto. Pule uma faixa para mudar o rumo.</p></div>
+      <div><span>Legenda · Inter 500 · 12/1,4</span><p style="font-size:12px;font-weight:500;color:#FF6A1A">Porque você curtiu “Ponta de Areia”</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="icones">
+  <div class="in">
+    <div class="head"><h2>Ícones</h2><p>Os ícones de interface já existem no app (<code>data/icons/hicolor/symbolic</code>): grade de 16 px, preenchidos e com cantos levemente arredondados. Ficam em Papel; o laranja só aparece no ícone do estado ativo.</p></div>
+    <div class="icons" id="icons"></div>
+  </div>
+</section>
+
+<section class="band" id="movimento">
+  <div class="in">
+    <div class="head"><h2>Movimento</h2><p>A marca se mexe como um fader: desliza em linha reta, rápido, e para firme. Nada de quicar, girar ou pulsar.</p></div>
+    <div class="motion">
+      <div>
+        <svg id="anim" viewBox="0 0 24 24" role="img" aria-label="Símbolo animado: os botões se movem e voltam para o M">
+          <g stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M12 4V20" stroke="#45454B" stroke-width="2.4"/><path d="M5 4.6V20M19 4.6V20" stroke="#F2F0EB" stroke-width="2.4"/><path class="v" d="M5 6L12 14L19 6" stroke="#FF6A1A" stroke-width="2.4"/></g>
+          <g fill="#FF6A1A"><rect class="k" x="2" y="4.4" width="6" height="3.2" rx="1.1"/><rect class="k" x="9" y="12.4" width="6" height="3.2" rx="1.1"/><rect class="k" x="16" y="4.4" width="6" height="3.2" rx="1.1"/></g>
+        </svg>
+        <button class="ctl" id="pick" type="button">Escolher a próxima</button>
+      </div>
+      <div>
+        <h3>O DJ escolhendo</h3>
+        <p>Quando o DJ planeja a próxima faixa, os botões saem do M, procuram e voltam para o M. Isso aparece no ícone da gaveta e na tela de carregamento.</p>
+        <div class="spec">
+          <div><span>Duração por movimento</span><b>180 ms</b></div>
+          <div><span>Curva</span><b>cubic-bezier(.2, .8, .2, 1)</b></div>
+          <div><span>Direção</span><b>Só vertical, nos trilhos</b></div>
+          <div><span>Com "reduzir animações"</span><b>Sem movimento</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="interface">
+  <div class="in">
+    <div class="head"><h2>Interface</h2><p>O app é a própria mesa de som. Os canais ficam numa barra lateral, o DJ tem uma mesa com um fader de verdade, os mixes são caixotes de discos e a fila é um setlist com hora marcada. A marca deixa de ser só cor: vira o jeito de usar.</p></div>
+
+    <figure class="anat">
+      <div class="shot">
+        <img src="telas/inicio-tocando.jpg" width="1440" height="813" alt="Tela inicial do Maestro tocando: barra de canais à esquerda, mesa do DJ no topo, mixes em caixotes, setlist à direita e a onda de progresso no player.">
+        <span class="pin" style="left:2.9%;top:19%">1</span>
+        <span class="pin" style="left:26%;top:22.5%">2</span>
+        <span class="pin" style="left:50.5%;top:23.5%">3</span>
+        <span class="pin" style="left:8.5%;top:58%">4</span>
+        <span class="pin" style="left:76.5%;top:10%">5</span>
+        <span class="pin" style="left:31%;top:96%">6</span>
+      </div>
+      <ol class="legend">
+        <li><b>Canais</b>Início, Buscar, Biblioteca e Histórico numa barra lateral. O canal ativo acende o LED laranja; o perfil fica embaixo.</li>
+        <li><b>Mesa do DJ</b>O que está no ar, em letra de painel, com o motivo da escolha e os botões Pular e Curti.</li>
+        <li><b>Fader Familiar ↔ Descobertas</b>Controla o quanto o DJ arrisca. Soltou, as próximas são refeitas.</li>
+        <li><b>Caixotes</b>Cada mix é um caixote de discos. Clique abre o mix; o ▶ toca direto.</li>
+        <li><b>Setlist</b>A fila com a hora em que cada faixa entra e o motivo de cada escolha.</li>
+        <li><b>Onda</b>O progresso em barras. Passe o mouse para ver o tempo; clique para ir até lá.</li>
+      </ol>
+    </figure>
+
+    <div class="subhead"><h3>Componentes</h3><p>Passe o mouse, clique e use o teclado: as demonstrações abaixo se comportam como no app.</p></div>
+    <div class="comps e">
+      <article class="comp">
+        <div class="demo"><div class="wv"><span class="t1" id="wv-t1">0:00</span><div class="bars" id="wv" role="slider" tabindex="0" aria-label="Progresso da faixa" aria-valuemin="0" aria-valuemax="219" aria-valuenow="0"></div><span>3:39</span></div></div>
+        <div class="txt"><span class="tag">Player</span><h3>Onda de progresso</h3><p>Substitui a barra de progresso. O que já tocou fica em Sinal; o mouse clareia as barras até onde o clique levaria e o tempo da esquerda mostra esse ponto, também em Sinal.</p>
+          <div class="spec"><div><span>Barras</span><b>3 px, espaço de 2 px, altura de 36 px</b></div><div><span>Cores</span><b>Tocado Sinal · prévia #8A8884 · resto Trilho</b></div><div><span>Desenho</span><b>Fixo por faixa (vem do id da música)</b></div></div></div>
+      </article>
+      <article class="comp">
+        <div class="demo"><div class="fd" id="fd"><div class="ends"><span class="tag">Familiar</span><span class="tag">Descobertas</span></div><input type="range" min="0" max="100" value="30" step="5" aria-label="Quanto o DJ arrisca nas próximas"><div class="ticks"><i></i><i></i><i></i><i></i><i></i></div><span class="hint"></span><div class="mixbar" aria-hidden="true"><i></i><i></i></div><div class="count"><span></span><span></span></div></div></div>
+        <div class="txt"><span class="tag on">Mesa do DJ</span><h3>Fader Familiar ↔ Descobertas</h3><p>O fader da marca virou controle. À esquerda, o DJ prefere o que você já ouve; à direita, artistas e músicas novas. A mudança vale 450 ms depois que você solta, para não pedir faixas a cada milímetro.</p>
+          <div class="spec"><div><span>Botão</span><b>Tampa de fader 10 × 16 px, Papel</b></div><div><span>Trilho</span><b>4 px, Trilho com o trecho ativo em Sinal</b></div><div><span>Onde aparece</span><b>Mesa do Início e Setlist</b></div></div></div>
+      </article>
+      <article class="comp">
+        <div class="demo"><div class="cr" tabindex="0" role="button" aria-label="Abrir o mix Seu mix de MPB"><div class="stk"><span class="c c3"></span><span class="c c2"></span><span class="c c1"></span><span class="pl"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9.5-5.5z"/></svg></span></div><b>Seu mix de MPB</b><small>11 faixas · 14 min</small></div></div>
+        <div class="txt"><span class="tag">Início</span><h3>Caixote de mix</h3><p>Três capas empilhadas, como discos num caixote. No hover as capas se abrem em leque e o ▶ sobe como um fader. Clique no caixote abre a página do mix; o ▶ toca na hora.</p>
+          <div class="spec"><div><span>Capas</span><b>150 px, deslocadas 9 px, opacidade 100 · 85 · 60%</b></div><div><span>Leque</span><b>−3°, 4°, 9° em 220 ms</b></div><div><span>Botão ▶</span><b>40 px, raio 10, sobe 8 px em 180 ms</b></div></div></div>
+      </article>
+      <article class="comp">
+        <div class="demo"><div class="tl">
+          <button type="button"><span class="n"><span>1</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9.5-5.5z"/></svg></span><i style="background:linear-gradient(150deg,#d9d4c8,#8f8a80)"></i><span><strong>Ponta de Areia</strong><em>Milton Nascimento</em></span><time>4:00</time></button>
+          <button type="button"><span class="n"><span>2</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9.5-5.5z"/></svg></span><i style="background:linear-gradient(150deg,#3a4a52,#1d2428)"></i><span><strong>Clube da Esquina nº 2</strong><em>Milton Nascimento, Lô Borges</em></span><time>5:03</time></button>
+          <button type="button"><span class="n"><span>3</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9.5-5.5z"/></svg></span><i style="background:linear-gradient(150deg,#5a3a2c,#2a1c16)"></i><span><strong>Tudo que Você Podia Ser</strong><em>Milton Nascimento</em></span><time>2:57</time></button>
+        </div></div>
+        <div class="txt"><span class="tag">Listas</span><h3>Linha de faixa</h3><p>Lista numerada, com uma linha fina entre as faixas. No hover a linha ganha fundo Painel e o número dá lugar ao ▶ em Sinal. A duração fica à direita, em algarismos de mesma largura.</p>
+          <div class="spec"><div><span>Capa</span><b>44 px, raio 6</b></div><div><span>Separador</span><b>1 px, branco a 5%</b></div><div><span>Troca número → ▶</span><b>120 ms</b></div></div></div>
+      </article>
+      <article class="comp">
+        <div class="demo"><div class="rl" id="rl">
+          <button type="button" aria-pressed="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 1.5 7v7.5h4.5v-4h4v4h4.5V7z"/></svg>Início</button>
+          <button type="button" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 1.5a5 5 0 1 0 3 9l3.5 3.5 1.5-1.5-3.5-3.5a5 5 0 0 0-4.5-7.5zm0 2a3 3 0 1 1 0 6 3 3 0 0 1 0-6z"/></svg>Buscar</button>
+          <button type="button" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h2v12H2zM6 2h2v12H6zM9.5 2.6l1.9-.6 3.4 11.4-1.9.6z"/></svg>Biblioteca</button>
+        </div></div>
+        <div class="txt"><span class="tag">Navegação</span><h3>Canal</h3><p>Cada seção é um canal da mesa. O ativo acende um LED de 3 px à esquerda e o ícone em Sinal; os outros ficam em cinza até o hover. Clique para trocar.</p>
+          <div class="spec"><div><span>Barra</span><b>84 px, fundo #0B0B0C</b></div><div><span>Item</span><b>Ícone 20 px + rótulo 11,5 px, raio 12</b></div><div><span>Transição</span><b>180 ms, cor e fundo</b></div></div></div>
+      </article>
+      <article class="comp">
+        <div class="demo"><div class="bt">
+          <button type="button" class="pri"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9.5-5.5z"/></svg>Tocar</button>
+          <button type="button" class="gho"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11 2l3 2.5L11 7V5.5H9.6L5.9 11H2V9.5h3.1l3.7-5.5H11zM2 4h3.1l1.3 1.9-.9 1.3L4.3 5.5H2zm7.5 6.5H11V9l3 2.5-3 2.5v-1.5H9.4l-1.4-2 .9-1.3z"/></svg>Embaralhar</button>
+          <button type="button" class="sq" aria-label="Tocar"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9.5-5.5z"/></svg></button>
+        </div></div>
+        <div class="txt"><span class="tag">Ações</span><h3>Botões</h3><p>Um primário por área, em Sinal com texto Cabine. O resto é contorno em Trilho, que clareia no hover. Ao clicar, o botão afunda 1 px, como uma tecla.</p>
+          <div class="spec"><div><span>Primário</span><b>Sinal · hover #FF7D36 · pressionado #E85A0E</b></div><div><span>Contorno</span><b>1 px Trilho · hover Trilho claro</b></div><div><span>Tocar do player</span><b>46 px, raio 12</b></div></div></div>
+      </article>
+    </div>
+
+    <div class="subhead"><h3>Regras da tela</h3></div>
+    <div class="rules">
+      <div><h3>Um laranja por área</h3><p>Em cada bloco só uma coisa é Sinal: a ação principal ou o que está no ar. Se dois botões disputam o laranja, um deles vira contorno.</p></div>
+      <div><h3>O motivo sempre à vista</h3><p>Toda faixa escolhida pelo DJ mostra por quê, em Sinal: na mesa, no setlist e no player flutuante. Nunca esconda o motivo num menu.</p></div>
+      <div><h3>Títulos de painel, texto de leitura</h3><p>Seções, nomes de artista e o que está no ar vão em Big Shoulders, em maiúsculas. Nomes de música em listas, legendas e botões ficam na fonte do sistema.</p></div>
+      <div><h3>O hover revela, não enfeita</h3><p>O mouse mostra o que dá para fazer ali (▶, remover, prévia do tempo). Nada pisca ou cresce só para chamar atenção.</p></div>
+      <div><h3>Movimento de fader</h3><p>180 ms, curva (.2, .8, .2, 1), em linha reta. O leque dos caixotes é a única rotação. Com animações desligadas no sistema, nada se move.</p></div>
+      <div><h3>Cabine, Painel, Painel 2</h3><p>Fundo da janela em Cabine, blocos em Painel, popovers e realces em Painel 2. Bordas são linhas de 1 px, não sombras.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="voz">
+  <div class="in">
+    <div class="head"><h2>Voz</h2><p>O Maestro fala como um DJ de confiança: pouco, direto e sempre com o motivo. Português do Brasil, frases curtas e sem ponto de exclamação.</p></div>
+    <div class="voice">
+      <div class="yes"><h3><span class="dot" style="background:#FF6A1A"></span>Assim</h3><ul>
+        <li>Porque você curtiu “Ponta de Areia”</li>
+        <li>Você curte Milton Nascimento</li>
+        <li>Pulou cedo. Mudei o rumo.</li>
+        <li>Fechar a janela não para a música.</li>
+      </ul></div>
+      <div class="no"><h3><span class="dot" style="background:#45454B"></span>Assim não</h3><ul>
+        <li>🔥 Seleção incrível só pra você!!!</li>
+        <li>Nosso algoritmo inteligente de IA recomenda…</li>
+        <li>Ops! Algo deu errado :(</li>
+        <li>Prepare-se para a melhor experiência musical</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="aplicacoes">
+  <div class="in">
+    <div class="head"><h2>Aplicações</h2><p>Como a marca aparece no app e no sistema. As telas grandes são capturas do app rodando; as capas vêm do catálogo do YouTube Music e só ilustram. As peças menores são estudos para o sistema.</p></div>
+    <div class="screens" style="margin-bottom:12px">
+      <figure><img src="telas/inicio.jpg" width="1440" height="813" loading="lazy" alt="Início sem música tocando: a mesa convida a começar o DJ, com o fader ao lado e os mixes em caixotes."><figcaption><b>Início, nada no ar.</b> A mesa convida a começar o DJ; o fader já pode ser ajustado.</figcaption></figure>
+      <figure><img src="telas/mix.jpg" width="1440" height="813" loading="lazy" alt="Página de um mix: caixote grande, título em maiúsculas, botões Tocar e Embaralhar e a lista numerada."><figcaption><b>Página do mix.</b> O caixote parado, o título em letra de painel e a lista numerada.</figcaption></figure>
+      <figure><img src="telas/busca.jpg" width="1440" height="813" loading="lazy" alt="Busca com título O que vamos ouvir, campo grande, artistas e músicas."><figcaption><b>Busca.</b> A pergunta em letra de painel e um campo grande que acende em Sinal ao digitar.</figcaption></figure>
+      <figure><img src="telas/artista.jpg" width="1440" height="813" loading="lazy" alt="Página de artista com foto redonda, nome grande, botões e lista Populares; uma linha mostra o ▶ no lugar do número."><figcaption><b>Artista.</b> Uma linha em hover mostra o ▶ no lugar do número; à direita, o setlist com o fader.</figcaption></figure>
+    </div>
+    <div class="apps">
+      
+
+      <figure class="span3"><div class="stage" style="background:linear-gradient(#2b2836,#1c1b22)"><div class="dock"><i></i><svg><use href="#app"/></svg><i></i><i></i></div></div><figcaption><b>Dock do GNOME.</b> O ícone escuro se destaca entre ícones claros e coloridos.</figcaption></figure>
+      <figure class="span3"><div class="stage"><div class="topbar"><span>Atividades</span><span>sex 19 dez 21:40</span><span class="tray"><span class="pill"><svg><use href="#m-mono-f"/></svg>Ponta de Areia</span><svg><use href="#i-volume"/></svg></span></div></div><figcaption><b>Barra superior.</b> Ícone simbólico na gaveta, recolorido pelo sistema.</figcaption></figure>
+
+      <figure class="span2"><div class="stage"><div class="pip"><div class="art"><span class="dj">DJ</span></div><div><b>Ponta de Areia</b><small>Milton Nascimento</small></div><span class="why">Porque você curtiu “Clube da Esquina”</span></div></div><figcaption><b>Player flutuante.</b> O motivo da escolha em Sinal.</figcaption></figure>
+      <figure class="span2"><div class="stage"><div class="profiles"><figure><span class="av" style="--y:10px">B</span>Brendo</figure><figure><span class="av" style="--y:54px">O</span>Olívia</figure><figure><span class="av" style="--y:32px">+</span>Novo</figure></div></div><figcaption><b>Perfis.</b> Cada perfil tem um botão de fader numa altura própria: a cabine de cada pessoa.</figcaption></figure>
+      <figure class="span2"><div class="stage" style="background:#FF6A1A"><div class="sigv" style="color:#0F0F10;font-size:40px"><svg><use href="#m-mono"/></svg><span>MAESTRO</span></div></div><figcaption><b>Tela de abertura ou adesivo.</b> Mono em Cabine sobre o Sinal.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="arquivos">
+  <div class="in">
+    <div class="head"><h2>Arquivos</h2><p>Os arquivos-mestre ficam em <code>design/marca/</code> e os do app em <code>maestro/</code> e <code>data/icons/</code>. Para regerar tudo, rode <code>tools/make-logo.py BigShouldersDisplay[wght].ttf</code> (precisa de fonttools e do Inkscape).</p></div>
+    <div class="files">
+      <div><code>simbolo-escuro.svg</code><span>Principal, para fundos escuros</span></div>
+      <div><code>simbolo-claro.svg</code><span>Para fundos claros</span></div>
+      <div><code>simbolo-mono.svg</code><span>Uma cor (traços), para gravação e aplicações em uma cor</span></div>
+      <div><code>simbolo-simbolico.svg</code><span>Ícone simbólico de 16 px do GNOME, só com preenchimento #222 para o sistema recolorir</span></div>
+      <div><code>icone-app.svg</code><span>Ícone do app em 128 px (placa Painel)</span></div>
+      <div><code>maestro/cabine.py</code><span>Componentes da interface: onda, fader do DJ, caixotes e barra de canais</span></div>
+      <div><code>maestro/widgets.py</code><span>Tema do app (CSS com a paleta, tipos e movimento)</span></div>
+      <div><code>maestro/fonts/</code><span>Big Shoulders Display embutida no app, com a licença OFL</span></div>
+      <div><code>maestro/logo.svg</code><span>Assinatura horizontal do app, com o nome já em curvas</span></div>
+      <div><code>tools/make-logo.py</code><span>Gera todos os arquivos acima a partir das medidas da grade, da paleta e da fonte</span></div>
+      <div><code>manual/index.html</code><span>Este manual</span></div>
+    </div>
+    <p style="color:#A3A19B;margin-top:20px;max-width:70ch">Aplicado no app: ícone, ícone da gaveta, logotipo do topo e da escolha de perfil, e as cores de <code>maestro/widgets.py</code> e do player flutuante.</p>
+  </div>
+</section>
+
+<footer class="band"><div class="in">Maestro · manual de identidade visual · direção Cabine · v1</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+// grade de construção
+let g='';for(let i=0;i<=24;i++)g+=`M${i} 0V24M0 ${i}H24`;$('grid').setAttribute('d',g);
+
+// paleta
+const C=[
+ ['Cabine','#0F0F10','15 15 16','Fundo do app e da marca'],
+ ['Painel','#17171A','23 23 26','Cartões, barras e o ícone'],
+ ['Painel 2','#202024','32 32 36','Hover, campos e chips'],
+ ['Trilho','#45454B','69 69 75','Trilho do meio, inativos e divisórias fortes'],
+ ['Papel','#F2F0EB','242 240 235','Texto e hastes do símbolo'],
+ ['Sinal','#FF6A1A','255 106 26','Ação, estado ativo, DJ'],
+];
+$('sw').innerHTML=C.map(([n,h,r,u])=>`<div><i style="background:${h}"></i><p><b>${n}</b><code>${h}</code><span>RGB ${r}</span><span>${u}</span></p></div>`).join('');
+
+// não faça
+const M='<svg class="m" viewBox="0 0 24 24"><use href="#m-esc"/></svg>';
+const D=[
+ ['Gradiente','O roxo e rosa da marca antiga, ou qualquer degradê.','<svg class="m" viewBox="0 0 24 24"><defs><linearGradient id="gx" x1="0" x2="1"><stop offset="0" stop-color="#7C5CFF"/><stop offset="1" stop-color="#FF5E7E"/></linearGradient></defs><g stroke="url(#gx)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M5 4.6V20M19 4.6V20M5 6L12 14L19 6"/></g><g fill="url(#gx)"><rect x="2" y="4.4" width="6" height="3.2" rx="1.1"/><rect x="9" y="12.4" width="6" height="3.2" rx="1.1"/><rect x="16" y="4.4" width="6" height="3.2" rx="1.1"/></g></svg>'],
+ ['Brilho ou neon','Sombra colorida, glow ou efeito 3D.',`<div style="filter:drop-shadow(0 0 6px #FF6A1A) drop-shadow(0 0 14px #FF6A1A);height:62%;aspect-ratio:1">${M.replace('class="m"','style="width:100%;height:100%"')}</div>`],
+ ['Girar ou inclinar','Os faders são sempre verticais.',M.replace('class="m"','class="m" style="transform:rotate(-18deg)"')],
+ ['Trocar a cor dos botões','Os botões são sempre Sinal, ou a cor única da versão mono.','<svg class="m" viewBox="0 0 24 24"><g stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M12 4V20" stroke="#45454B" stroke-width="2.4"/><path d="M5 4.6V20M19 4.6V20" stroke="#F2F0EB" stroke-width="2.4"/><path d="M5 6L12 14L19 6" stroke="#3DDC84" stroke-width="2.4"/></g><g fill="#3DDC84"><rect x="2" y="4.4" width="6" height="3.2" rx="1.1"/><rect x="9" y="12.4" width="6" height="3.2" rx="1.1"/><rect x="16" y="4.4" width="6" height="3.2" rx="1.1"/></g></svg>'],
+ ['Mexer nos botões','Fora da animação, os botões ficam em 6, 14 e 6.','<svg class="m" viewBox="0 0 24 24"><g stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M12 4V20" stroke="#45454B" stroke-width="2.4"/><path d="M5 4.6V20M19 4.6V20" stroke="#F2F0EB" stroke-width="2.4"/><path d="M5 12L12 7L19 16" stroke="#FF6A1A" stroke-width="2.4"/></g><g fill="#FF6A1A"><rect x="2" y="10.4" width="6" height="3.2" rx="1.1"/><rect x="9" y="5.4" width="6" height="3.2" rx="1.1"/><rect x="16" y="14.4" width="6" height="3.2" rx="1.1"/></g></svg>'],
+ ['Sinal sobre Sinal','Símbolo colorido sobre laranja: use a versão mono.',M],
+];
+$('dont').innerHTML=D.map(([t,d,s],i)=>`<figure><div class="bx" style="background:${i==5?'#FF6A1A':'#0F0F10'}">${s}</div><figcaption><b>${t}.</b> ${d}</figcaption></figure>`).join('');
+
+// ícones (do app)
+const I=[['i-play','Tocar'],['i-pause','Pausar'],['i-prev','Anterior'],['i-next','Próxima'],['i-dj','DJ',1],['i-heart-filled','Curtida',1],['i-heart','Curtir'],['i-queue','Fila'],['i-home','Início'],['i-search','Buscar'],['i-library','Biblioteca'],['i-history','Histórico'],['i-profile','Perfil'],['i-output','Saída de som'],['i-pip','Flutuante'],['i-volume','Volume']];
+$('icons').innerHTML=I.map(([id,n,on])=>`<figure class="${on?'on':''}"><svg><use href="#${id}"/></svg>${n}</figure>`).join('');
+
+// animação do fader
+const ks=[...document.querySelectorAll('#anim .k')],v=document.querySelector('#anim path.v');
+const base=[6,14,6];let busy=false;
+const set=ys=>{ks.forEach((k,i)=>k.style.transform=`translateY(${ys[i]-base[i]}px)`);v.setAttribute('d',`M5 ${ys[0]}L12 ${ys[1]}L19 ${ys[2]}`)};
+const seq=[[10,8,15],[14,11,9],[8,16,12],base];
+$('pick').addEventListener('click',()=>{if(busy)return;busy=true;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){busy=false;return}
+  seq.forEach((ys,i)=>setTimeout(()=>{set(ys);if(i==seq.length-1)busy=false},i*260));});
+}
+
+/* Interface: demonstrações */
+(()=>{
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fmt=t=>`${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,'0')}`;
+  const wv=document.getElementById('wv'), t1=document.getElementById('wv-t1');
+  if(wv){
+    const N=72, D=219; let pos=58, hov=null, seed=7;
+    const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+    const raw=Array.from({length:N},rnd);
+    const hs=raw.map((v,i)=>{const t=i/(N-1),s=(raw[Math.max(0,i-1)]+2*v+raw[Math.min(N-1,i+1)])/4,env=Math.min(1,t*9,(1-t)*7)*(.75+.25*Math.sin(t*7+1.3));return Math.max(.14,Math.min(1,env*(.35+.65*s)))});
+    wv.innerHTML=hs.map(h=>`<i style="height:${Math.round(h*100)}%"></i>`).join('');
+    const bars=[...wv.children];
+    const draw=()=>{const p=pos/D,h=hov;bars.forEach((b,i)=>{const t=(i+.5)/N;b.className=t<=p?'p':(h!=null&&t<=h?'h':'')});
+      t1.textContent=fmt(h!=null?h*D:pos);t1.classList.toggle('prev',h!=null);wv.setAttribute('aria-valuenow',Math.round(pos));wv.setAttribute('aria-valuetext',fmt(pos))};
+    const at=e=>{const r=wv.getBoundingClientRect();return Math.min(1,Math.max(0,(e.clientX-r.left)/r.width))};
+    wv.addEventListener('pointermove',e=>{hov=at(e);draw()});
+    wv.addEventListener('pointerleave',()=>{hov=null;draw()});
+    wv.addEventListener('click',e=>{pos=at(e)*D;draw()});
+    wv.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){pos=Math.min(D,Math.max(0,pos+(e.key==='ArrowRight'?10:-10)));draw();e.preventDefault()}});
+    draw();
+    if(!reduce)setInterval(()=>{pos=pos>=D?0:pos+1;if(document.visibilityState==='visible')draw()},1000);
+  }
+  const fd=document.getElementById('fd');
+  if(fd){
+    const inp=fd.querySelector('input'),hint=fd.querySelector('.hint'),[a,b]=fd.querySelectorAll('.mixbar i'),[c1,c2]=fd.querySelectorAll('.count span');
+    const up=()=>{const v=+inp.value;inp.style.setProperty('--v',v+'%');
+      hint.textContent=v<20?'Mais do que você já conhece':v<55?'Equilibrado: conhecidas com novidades':'Mais artistas e músicas novas';
+      const novas=Math.round(1+v/100*6),conh=8-novas;a.style.width=conh/8*100+'%';b.style.width=novas/8*100+'%';
+      c1.textContent=`${conh} conhecidas`;c2.textContent=`${novas} novas, nas próximas 8`};
+    inp.addEventListener('input',up);up();
+  }
+  const rl=document.getElementById('rl');
+  if(rl)rl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;rl.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+  document.querySelectorAll('.cr').forEach(c=>c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')e.preventDefault()}));
+})();
+</script>
+</body>
+</html>

@@ -5,7 +5,7 @@ Priority: optional
 Architecture: all
 Maintainer: Brendo <245082610+brendo-garagem@users.noreply.github.com>
 Depends: python3 (>= 3.10), python3-gi, python3-requests, gir1.2-gtk-4.0, gir1.2-adw-1 (>= 1.6), gir1.2-gtk-3.0, gir1.2-ayatanaappindicator3-0.1, gir1.2-gstreamer-1.0, gir1.2-gst-plugins-base-1.0, gir1.2-soup-3.0, gstreamer1.0-plugins-good, gstreamer1.0-pipewire, gstreamer1.0-libav, nodejs
-Recommends: python3-pip
+Recommends: python3-pip, python3-secretstorage
 Description: Maestro — player de música com DJ e algoritmo próprios
  Usa o catálogo do YouTube Music, com interface e recomendações próprias.
  O DJ Maestro escolhe as próximas a partir do que você está ouvindo. Cada

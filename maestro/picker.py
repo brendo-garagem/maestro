@@ -15,7 +15,7 @@ class ProfilePicker(Adw.ApplicationWindow):
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=26, valign=Gtk.Align.CENTER,
                       margin_bottom=40, margin_start=24, margin_end=24)
         box.append(logo(46))
-        box.append(label('Quem vai ouvir?', 'section-title', xalign=0.5))
+        box.append(label('QUEM VAI OUVIR?', 'page-title', xalign=0.5))
         self.flow = Gtk.FlowBox(selection_mode=Gtk.SelectionMode.NONE, halign=Gtk.Align.CENTER,
                                 max_children_per_line=5, column_spacing=10, row_spacing=10, homogeneous=True)
         box.append(self.flow)

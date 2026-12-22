@@ -27,7 +27,7 @@ recomendações são do Maestro.
 
 ```sh
 ./build-deb.sh                      # precisa de internet (baixa ytmusicapi e yt-dlp)
-sudo apt install ./dist/maestro_2.0.0_all.deb
+sudo apt install ./dist/maestro_2.1.0_all.deb
 ```
 
 Se o YouTube mudar algo e as músicas pararem de tocar: menu → **Atualizar conexão com o
@@ -35,9 +35,15 @@ YouTube** (atualiza o yt-dlp em `~/.local/share/maestro/vendor`).
 
 ## Marca e ícones
 
-- `tools/make-logo.py <Outfit[wght].ttf>`: gera o logotipo (M próprio + "aestro" na fonte
-  Outfit, OFL) e os ícones do app. Precisa de `fonttools` e do Inkscape.
+- `tools/make-logo.py <BigShouldersDisplay[wght].ttf>`: gera a marca (direção Cabine): o símbolo de
+  três faders que formam o M, o logotipo do app ("MAESTRO" na fonte Big Shoulders Display, OFL), os
+  ícones do app e os arquivos-mestre em `design/marca/`. Precisa de `fonttools` e do Inkscape.
+- `design/marca/manual/index.html`: manual de identidade visual (símbolo, cores, tipografia, voz e
+  aplicações).
 - `tools/make-icons.py`: gera os ícones de interface a partir de `design/icons.py`.
+- `maestro/fonts/`: Big Shoulders Display (OFL, licença em `OFL.txt`), registrada só para o processo
+  do app em `install_theme()`; é a fonte dos títulos em caixa-alta. O tema fica no CSS de
+  `maestro/widgets.py`; capturas das telas em `design/telas/`.
 
 ## Rodar do código-fonte
 
@@ -45,6 +51,15 @@ YouTube** (atualiza o yt-dlp em `~/.local/share/maestro/vendor`).
 pip install --target vendor ytmusicapi yt-dlp yt-dlp-ejs
 MAESTRO_VENDOR=$PWD/vendor PYTHONPATH=$PWD python3 -m maestro
 ```
+
+## Quando o YouTube bloqueia
+
+Se aparecer "O YouTube pediu login para tocar", o YouTube passou a exigir a verificação
+anti-robô para esta conexão. Em **Menu › Login do YouTube…** escolha um perfil de navegador em
+que você esteja conectado ao YouTube com uma conta pessoal. O Maestro guarda só qual perfil usar
+(por perfil do Maestro); o yt-dlp lê os cookies direto do navegador a cada pedido. Para o
+Chrome/Chromium é preciso o `python3-secretstorage` (ou `secretstorage` e `jeepney` em
+`~/.local/share/maestro/vendor`).
 
 ## Observação
 

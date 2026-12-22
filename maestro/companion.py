@@ -32,26 +32,27 @@ COMPANION_XML = """
 EDGE = 10  # px da borda que contam como "redimensionar"
 
 CSS = b"""
-.pip-overlay { background-image: linear-gradient(to bottom, rgba(13,12,20,0.6), rgba(13,12,20,0) 28%,
-                                                  rgba(13,12,20,0) 42%, rgba(13,12,20,0.92)); }
-.pip-queue { background: rgba(13,12,20,0.88); }
-.pip-overlay label, .pip-queue label { color: #fff; }
+.pip-overlay { background-image: linear-gradient(to bottom, rgba(15,15,16,0.6), rgba(15,15,16,0) 28%,
+                                                  rgba(15,15,16,0) 42%, rgba(15,15,16,0.92)); }
+.pip-queue { background: rgba(15,15,16,0.9); }
+.pip-overlay label, .pip-queue label { color: #F2F0EB; }
 .pip-overlay button, .pip-queue button { color: #fff; background: none; border: none; box-shadow: none;
                                          min-width: 30px; min-height: 30px; }
 .pip-overlay button:hover { background: rgba(255,255,255,0.16); border-radius: 999px; }
-.pip-overlay button.play { background-image: linear-gradient(135deg, #7C5CFF, #FF5E7E); border-radius: 999px;
+.pip-overlay button.play { background: #FF6A1A; color: #0F0F10; border-radius: 13px;
                            min-width: 46px; min-height: 46px; }
 .pip-overlay button:checked { background: rgba(255,255,255,0.22); border-radius: 999px; }
 .pip-title { font-weight: 800; font-size: 1.1em; }
 .pip-artist { color: rgba(255,255,255,0.78); }
-.pip-queue .pip-reason { color: #B3A2FF; font-size: 0.85em; }
-.pip-heading { font-weight: 800; font-size: 1.05em; }
+.pip-queue .pip-reason { color: #FF6A1A; font-size: 0.85em; }
+.pip-heading { font-weight: 800; font-size: 0.8em; letter-spacing: 0.14em; color: #A3A19B; }
 .pip-queue list, .pip-queue row { background: none; }
 .pip-queue row { border-radius: 10px; }
 .pip-queue row:hover { background: rgba(255,255,255,0.08); }
-.pip-overlay scale trough { min-height: 3px; border-radius: 99px; background: rgba(255,255,255,0.25); }
-.pip-overlay scale highlight { border-radius: 99px; background-image: linear-gradient(90deg, #7C5CFF, #FF5E7E); }
-.pip-overlay scale slider { min-width: 10px; min-height: 10px; background: #fff; border: none; }
+.pip-overlay scale trough { min-height: 4px; border-radius: 2px; background: rgba(255,255,255,0.22); }
+.pip-overlay scale highlight { border-radius: 2px; background: #FF6A1A; }
+.pip-overlay scale slider { min-width: 8px; min-height: 14px; border-radius: 3px; background: #F2F0EB;
+                            border: none; box-shadow: inset 0 -2px #C9C6BE; }
 """
 
 
@@ -160,7 +161,7 @@ class PipWindow(Gtk.Window):
         self.queue_list = Gtk.ListBox(selection_mode=Gtk.SelectionMode.NONE)
         self.queue_list.connect('row-activated', lambda _l, row: companion.remote.call(
             APP_IFACE, 'JumpTo', GLib.Variant('(i)', (row.offset,))))
-        heading = Gtk.Label(label='A seguir', xalign=0, margin_start=10)
+        heading = Gtk.Label(label='A SEGUIR', xalign=0, margin_start=10)
         heading.get_style_context().add_class('pip-heading')
         queue_page = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4, margin_bottom=8)
         queue_page.get_style_context().add_class('pip-queue')
@@ -373,7 +374,7 @@ class Companion:
                                                  Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
         Gtk.Settings.get_default().set_property('gtk-application-prefer-dark-theme', True)
         if args.icon_dir:
-            Gtk.IconTheme.get_default().append_search_path(args.icon_dir)
+            Gtk.IconTheme.get_default().prepend_search_path(args.icon_dir)
 
         self.pip = PipWindow(self, args.title, args.state_file)
         self._build_indicator()

@@ -28,6 +28,14 @@ OPTIONS = {
     'js_runtimes': {'node': {}, 'deno': {}},
 }
 
+# Login do YouTube do navegador ("chrome:Default", "firefox"...): passa pela verificação
+# anti-robô quando o YouTube bloqueia a conexão. Os cookies são lidos a cada execução, direto
+# do navegador, e não são guardados pelo Maestro.
+COOKIES = os.environ.get('MAESTRO_COOKIES', '')
+if COOKIES:
+    browser, _, profile = COOKIES.partition(':')
+    OPTIONS['cookiesfrombrowser'] = (browser, profile or None, None, None)
+
 with yt_dlp.YoutubeDL(OPTIONS) as ydl:
     for video_id in VIDEO_IDS:
         try:

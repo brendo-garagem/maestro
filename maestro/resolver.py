@@ -14,8 +14,9 @@ SAFETY_MARGIN = 15 * 60  # URL perto de expirar é resolvida de novo
 
 
 class Resolver:
-    def __init__(self, module_paths):
+    def __init__(self, module_paths, cookies=None):
         self.env_path = os.pathsep.join(str(p) for p in module_paths)
+        self.cookies = cookies  # "navegador:perfil" cujo login do YouTube vai nos pedidos, ou None
         self.cache = {}       # video_id -> info
         self.waiting = {}     # video_id -> [callbacks]
         self.queue = []
@@ -70,6 +71,10 @@ class Resolver:
     def _spawn(self, batch, alt=False, on_exit=None):
         launcher = Gio.SubprocessLauncher.new(Gio.SubprocessFlags.STDOUT_PIPE | Gio.SubprocessFlags.STDERR_SILENCE)
         launcher.setenv('MAESTRO_PATH', self.env_path, True)
+        if self.cookies:
+            launcher.setenv('MAESTRO_COOKIES', self.cookies, True)
+        else:
+            launcher.unsetenv('MAESTRO_COOKIES')
         try:
             proc = launcher.spawnv([sys.executable, '-I', str(WORKER), *(['--alt'] if alt else []), *batch])
         except GLib.Error as err:

@@ -1,10 +1,16 @@
 #!/usr/bin/env python3
-"""Gera o logotipo "Maestro" e os ícones do app a partir da marca M.
+"""Gera a marca do Maestro (direção Cabine): símbolo, logotipo do app e ícones.
 
-O "M" é desenhado aqui (é a marca, igual no ícone); "aestro" vem da fonte Outfit (OFL,
-fonts.google.com/specimen/Outfit), convertida em contornos para não depender da fonte.
-Uso: tools/make-logo.py caminho/Outfit[wght].ttf   (precisa de fonttools)
+O símbolo são três faders de mesa de DJ: os botões (laranja) ficam em alto, baixo e alto e a
+linha entre eles desenha o M; os trilhos de fora são as hastes do M. Grade de 24 unidades.
+O nome "MAESTRO" vem da fonte Big Shoulders Display (OFL, fonts.google.com/specimen/Big+Shoulders+Display),
+convertida em contornos para o app não depender da fonte.
+
+Uso: tools/make-logo.py caminho/BigShouldersDisplay[wght].ttf   (precisa de fonttools e do Inkscape)
+Saídas: maestro/logo.svg, maestro/simbolo.svg, os ícones do app em data/icons/ e os arquivos-mestre em design/marca/.
+Manual da marca: design/marca/manual/index.html.
 """
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -15,86 +21,134 @@ from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont
 
 ROOT = Path(__file__).resolve().parent.parent
-WEIGHT = 500
-GRADIENT = ('#2A1E5C', '#5B3BD9', '#FF5E7E')
+MARCA = ROOT / 'design' / 'marca'
+ICONS = ROOT / 'data' / 'icons' / 'hicolor'
+
+# Paleta oficial (ver o manual).
+CABINE = '#0F0F10'   # fundo
+PAINEL = '#17171A'   # superfícies, placa do ícone
+TRILHO = '#45454B'   # trilho do meio e elementos inativos (no escuro)
+TRILHO_CLARO = '#C9C6BE'
+PAPEL = '#F2F0EB'    # texto e hastes no escuro
+SINAL = '#FF6A1A'    # o único acento: botões, ação e estado ativo
+
+TRACO = 2.4                               # espessura dos traços, em unidades da grade
+BOTOES = ((5, 6), (12, 14), (19, 6))      # centro de cada botão
+BOTAO_W, BOTAO_H, BOTAO_R = 6, 3.2, 1.1
+TOPO, BASE = 3.4, 21.2                    # extensão vertical visível do símbolo (com as pontas)
+PESO = 800
+ESPACO_LETRAS = 0.02                      # +2% do corpo entre as letras do nome
 
 
-def m_path(stem, cap, x0=0.0, baseline=0.0):
-    """Marca M: hastes retas, cantos de cima e o "V" do meio arredondados, V até 62% da altura."""
-    w = cap * 0.98
-    half = stem / 2
-    top = baseline - cap + half
-    return (f'M{x0 + half:.1f} {baseline:.1f}V{top:.1f}L{x0 + w / 2:.1f} {baseline - cap * 0.38:.1f}'
-            f'L{x0 + w - half:.1f} {top:.1f}V{baseline:.1f}'), w
+def botao(x, y, s=1.0, ox=0.0, oy=0.0):
+    """Botão do fader como caminho (retângulo arredondado), já na escala e posição finais."""
+    w, h, r = BOTAO_W * s, BOTAO_H * s, BOTAO_R * s
+    x0, y0 = ox + x * s - w / 2, oy + y * s - h / 2
+    return (f'M{x0 + r:.3f} {y0:.3f}H{x0 + w - r:.3f}A{r:.3f} {r:.3f} 0 0 1 {x0 + w:.3f} {y0 + r:.3f}'
+            f'V{y0 + h - r:.3f}A{r:.3f} {r:.3f} 0 0 1 {x0 + w - r:.3f} {y0 + h:.3f}H{x0 + r:.3f}'
+            f'A{r:.3f} {r:.3f} 0 0 1 {x0:.3f} {y0 + h - r:.3f}V{y0 + r:.3f}A{r:.3f} {r:.3f} 0 0 1 {x0 + r:.3f} {y0:.3f}Z')
 
 
-def stroke_to_fill(svg):
-    out = subprocess.run(
+def simbolo(haste, meio, acento, s=1.0, ox=0.0, oy=0.0, mono=False, ranhura=None):
+    """O símbolo em coordenadas absolutas (sem transform: os ícones simbólicos do GTK não os aplicam)."""
+    p = lambda x, y: f'{ox + x * s:.3f} {oy + y * s:.3f}'
+    w = TRACO * s
+    g = '<g stroke-linecap="round" stroke-linejoin="round" fill="none">'
+    if not mono:
+        g += f'<path d="M{p(12, 4)}V{oy + 20 * s:.3f}" stroke="{meio}" stroke-width="{w:.3f}"/>'
+    g += (f'<path d="M{p(5, 4.6)}V{oy + 20 * s:.3f}M{p(19, 4.6)}V{oy + 20 * s:.3f}" '
+          f'stroke="{haste}" stroke-width="{w:.3f}"/>')
+    g += f'<path d="M{p(5, 6)}L{p(12, 14)}L{p(19, 6)}" stroke="{acento}" stroke-width="{w:.3f}"/>'
+    for x, y in BOTOES:
+        g += f'<path d="{botao(x, y, s, ox, oy)}" fill="{acento}" stroke="none"/>'
+        if ranhura:  # linha de indicação do botão, só em tamanhos grandes
+            g += (f'<path d="M{p(x - 2, y)}H{ox + (x + 2) * s:.3f}" stroke="{ranhura}" '
+                  f'stroke-width="{0.45 * s:.3f}" stroke-opacity=".55"/>')
+    return g + '</g>'
+
+
+def svg(w, h, corpo, vb=None):
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w:g}" height="{h:g}" '
+            f'viewBox="{vb or f"0 0 {w:g} {h:g}"}">{corpo}</svg>\n')
+
+
+def contornos(fonte):
+    """Converte traços em preenchimento (o GTK só recolore preenchimentos nos ícones simbólicos)."""
+    saida = subprocess.run(
         ['inkscape', '--pipe', '--actions=select-all:all;object-stroke-to-path;select-all:all;path-union',
          '--export-type=svg', '--export-plain-svg', '--export-filename=-'],
-        input=svg, capture_output=True, text=True, timeout=120).stdout
-    import re
-    return re.findall(r'\sd="([^"]+)"', out)
+        input=fonte, capture_output=True, text=True, timeout=120).stdout
+    caminhos = re.findall(r'\sd="([^"]+)"', saida)
+    if not caminhos:
+        sys.exit('Inkscape não devolveu contornos.')
+    return caminhos
 
 
-def main(font_path):
-    font = instantiateVariableFont(TTFont(font_path), {'wght': WEIGHT})
+def nome(fonte_path):
+    """'MAESTRO' em contornos, com a linha de base em y=0. Devolve (caminhos, largura, altura das maiúsculas)."""
+    font = instantiateVariableFont(TTFont(fonte_path), {'wght': PESO})
     glyphs, cmap = font.getGlyphSet(), font.getBestCmap()
+    upm = font['head'].unitsPerEm
     cap = font['OS/2'].sCapHeight
-    # Espessura da haste: largura do "l" no peso escolhido.
-    from fontTools.pens.boundsPen import BoundsPen
-    bp = BoundsPen(glyphs)
-    glyphs[cmap[ord('l')]].draw(bp)
-    stem = bp.bounds[2] - bp.bounds[0]
-
-    baseline = cap + 20
-    m_d, m_w = m_path(stem, cap, 0, baseline)
-    m_fill = stroke_to_fill(
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="1000"><path d="{m_d}" fill="none" '
-        f'stroke="#000" stroke-width="{stem}" stroke-linejoin="round" stroke-linecap="butt"/></svg>')
-
-    x = m_w + cap * 0.07
-    parts = []
-    for ch in 'aestro':
-        name = cmap[ord(ch)]
+    x, partes = 0.0, []
+    for i, ch in enumerate('MAESTRO'):
+        g = cmap[ord(ch)]
         pen = SVGPathPen(glyphs)
-        glyphs[name].draw(TransformPen(pen, (1, 0, 0, -1, x, baseline)))
-        parts.append(pen.getCommands())
-        x += glyphs[name].width
-    width, height = x, baseline + 20
-    paths = ''.join(f'<path d="{d}"/>' for d in [*m_fill, *parts])
-    (ROOT / 'maestro' / 'logo.svg').write_text(
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width:.0f} {height:.0f}" '
-        f'width="{width:.0f}" height="{height:.0f}"><g fill="#FFFFFF">{paths}</g></svg>\n')
+        glyphs[g].draw(TransformPen(pen, (1, 0, 0, -1, x, 0)))
+        partes.append(pen.getCommands())
+        x += glyphs[g].width + (upm * ESPACO_LETRAS if i < 6 else 0)
+    return partes, x, cap
 
-    # Ícone do app: a marca M branca sobre o quadro em degradê.
-    scale = 54 / cap
-    icon_m = ''.join(f'<path d="{d}"/>' for d in m_fill)
-    mx = 64 - m_w * scale / 2
-    my = 64 - (baseline - cap / 2) * scale
-    stops = ''.join(f'<stop offset="{i / (len(GRADIENT) - 1):.2f}" stop-color="{c}"/>' for i, c in enumerate(GRADIENT))
-    (ROOT / 'data/icons/hicolor/scalable/apps/br.dev.garagem.Maestro.svg').write_text(f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
-  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">{stops}</linearGradient>
-    <radialGradient id="glow" cx="0.3" cy="0.2" r="0.8"><stop offset="0" stop-color="#fff" stop-opacity="0.2"/>
-      <stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
-  <rect x="8" y="8" width="112" height="112" rx="30" fill="url(#bg)"/>
-  <rect x="8" y="8" width="112" height="112" rx="30" fill="url(#glow)"/>
-  <g fill="#FFFFFF" transform="translate({mx:.2f} {my:.2f}) scale({scale:.4f})">{icon_m}</g>
-</svg>
-''')
 
-    # Ícone simbólico (gaveta): o M redesenhado direto no quadro de 16 (o GTK não aplica
-    # transformações de grupo em ícones simbólicos).
-    s16 = 11 / cap
-    d16, w16 = m_path(stem * s16, cap * s16, 8 - m_w * s16 / 2, 8 + cap * s16 / 2)
-    sym = stroke_to_fill(
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path d="{d16}" '
-        f'fill="none" stroke="#000" stroke-width="{stem * s16:.3f}" stroke-linejoin="round"/></svg>')
-    (ROOT / 'data/icons/hicolor/symbolic/apps/br.dev.garagem.Maestro-symbolic.svg').write_text(
-        '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">'
-        + ''.join(f'<path fill="#222" d="{d}"/>' for d in sym) + '</svg>\n')
-    print(f'ok: cap={cap} stem={stem:.0f} largura={width:.0f}')
+def logotipo(fonte_path):
+    """Assinatura horizontal: símbolo da altura das maiúsculas, espaço de 1/3 do símbolo, nome em Papel."""
+    partes, largura_nome, cap = nome(fonte_path)
+    s = cap / (BASE - TOPO)                    # símbolo visível = altura das maiúsculas
+    margem = cap * 0.04
+    sx = -2 * s + margem                       # o símbolo visível começa em x=2 da grade
+    sy = -TOPO * s + margem
+    largura_simb = 20 * s
+    gx = margem + largura_simb + largura_simb / 3
+    corpo = simbolo(PAPEL, TRILHO, SINAL, s, sx, sy)
+    corpo += (f'<g fill="{PAPEL}" transform="translate({gx:.1f} {cap + margem:.1f})">'
+              + ''.join(f'<path d="{d}"/>' for d in partes) + '</g>')
+    w, h = gx + largura_nome + margem, cap + 2 * margem
+    return svg(round(w), round(h), corpo)
+
+
+def icone_app():
+    placa = (f'<rect x="8" y="8" width="112" height="112" rx="28" fill="{PAINEL}"/>'
+             f'<rect x="8.5" y="8.5" width="111" height="111" rx="27.5" fill="none" stroke="#fff" stroke-opacity=".08"/>')
+    return svg(128, 128, placa + simbolo(PAPEL, TRILHO, SINAL, 3.5, 22, 22, ranhura=CABINE))
+
+
+def simbolico():
+    """Ícone de 16 px da gaveta: símbolo mono desenhado direto no quadro de 16, só preenchimentos."""
+    s = 16 / 24
+    caminhos = contornos(svg(16, 16, simbolo('#000', '#000', '#000', s, mono=True)))
+    return svg(16, 16, ''.join(f'<path fill="#222" d="{d}"/>' for d in caminhos))
+
+
+def main(fonte_path):
+    MARCA.mkdir(parents=True, exist_ok=True)
+    saidas = {
+        MARCA / 'simbolo-escuro.svg': svg(24, 24, simbolo(PAPEL, TRILHO, SINAL)),
+        ROOT / 'maestro' / 'simbolo.svg': svg(24, 24, simbolo(PAPEL, TRILHO, SINAL)),
+        MARCA / 'simbolo-claro.svg': svg(24, 24, simbolo(CABINE, TRILHO_CLARO, SINAL)),
+        MARCA / 'simbolo-mono.svg': svg(24, 24, simbolo(CABINE, CABINE, CABINE, mono=True)),
+        MARCA / 'icone-app.svg': icone_app(),
+        ROOT / 'maestro' / 'logo.svg': logotipo(fonte_path),
+    }
+    sym = simbolico()
+    saidas[MARCA / 'simbolo-simbolico.svg'] = sym
+    saidas[ICONS / 'symbolic' / 'apps' / 'br.dev.garagem.Maestro-symbolic.svg'] = sym
+    saidas[ICONS / 'scalable' / 'apps' / 'br.dev.garagem.Maestro.svg'] = saidas[MARCA / 'icone-app.svg']
+    for caminho, conteudo in saidas.items():
+        caminho.write_text(conteudo)
+        print('ok:', caminho.relative_to(ROOT))
 
 
 if __name__ == '__main__':
+    if len(sys.argv) != 2:
+        sys.exit(__doc__)
     main(sys.argv[1])
