@@ -357,7 +357,7 @@ class MainWindow(Adw.ApplicationWindow):
         self.toasts.add_toast(Adw.Toast(title=GLib.markup_escape_text(text), timeout=3))
 
     def _about(self):
-        Adw.AboutDialog(application_name='Maestro', application_icon=profiles.APP_ID, version='2.0.0',
+        Adw.AboutDialog(application_name='Maestro', application_icon=profiles.APP_ID, version='2.1.0',
                         developer_name='Brendo',
                         comments='Suas músicas, seu algoritmo e um DJ que aprende com você. '
                                  'Catálogo do YouTube Music.').present(self)

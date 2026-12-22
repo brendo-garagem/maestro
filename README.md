@@ -27,7 +27,7 @@ recomendações são do Maestro.
 
 ```sh
 ./build-deb.sh                      # precisa de internet (baixa ytmusicapi e yt-dlp)
-sudo apt install ./dist/maestro_2.0.0_all.deb
+sudo apt install ./dist/maestro_2.1.0_all.deb
 ```
 
 Se o YouTube mudar algo e as músicas pararem de tocar: menu → **Atualizar conexão com o

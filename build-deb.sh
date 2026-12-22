@@ -2,7 +2,7 @@
 # Gera dist/maestro_<versão>_all.deb (precisa de internet para baixar as bibliotecas Python).
 set -eu
 cd "$(dirname "$0")"
-VERSION=2.0.0
+VERSION=2.1.0
 ROOT=$(mktemp -d)
 trap 'rm -rf "$ROOT"' EXIT
 LIB="$ROOT/usr/lib/maestro"
