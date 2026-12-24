@@ -33,6 +33,20 @@ sudo apt install ./dist/maestro_2.1.0_all.deb
 Se o YouTube mudar algo e as músicas pararem de tocar: menu → **Atualizar conexão com o
 YouTube** (atualiza o yt-dlp em `~/.local/share/maestro/vendor`).
 
+## No celular (Android)
+
+A pasta `android/` tem o Maestro para Android 8 ou mais novo: mesma cara, mesmo algoritmo do DJ e
+a música num serviço em primeiro plano, que segue tocando com a tela apagada ou em outros apps.
+
+```sh
+./build-apk.sh   # precisa do JDK 17+ e do SDK do Android (plataforma 37)
+```
+
+Sai em `dist/maestro_<versão>.apk`, assinado com a chave de depuração do computador: gere sempre no
+mesmo computador para atualizar sem desinstalar. O gosto e as listas do celular são separados dos do
+Linux. Os testes que falam com o YouTube rodam com
+`MAESTRO_REDE=1 ./gradlew testDebugUnitTest` dentro de `android/`.
+
 ## Marca e ícones
 
 - `tools/make-logo.py <BigShouldersDisplay[wght].ttf>`: gera a marca (direção Cabine): o símbolo de

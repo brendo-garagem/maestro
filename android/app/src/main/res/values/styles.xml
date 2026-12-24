@@ -1,0 +1,8 @@
+<resources>
+    <color name="cabine">#0F0F10</color>
+    <color name="painel">#17171A</color>
+    <style name="Maestro" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/cabine</item>
+        <item name="android:colorAccent">#FF6A1A</item>
+    </style>
+</resources>
